@@ -1,25 +1,26 @@
 /* ==========================================================================
-   Authentication Pages Layout (Split Screen)
+   SkillLoop Authentication Layout (COL-01 Clean Primer Split / Focused Card)
+   Semantic tokens only.
    ========================================================================== */
 
 .auth-wrapper {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1fr;
-  background-color: var(--bg);
+  background-color: var(--surface);
 }
 
 @media (min-width: 992px) {
   .auth-wrapper {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 460px 1fr;
   }
 }
 
 .auth-brand-panel {
   display: none;
-  background-color: var(--primary);
-  color: var(--on-primary);
-  padding: var(--space-12);
+  background-color: var(--bg);
+  border-right: 1px solid var(--border);
+  padding: var(--space-8);
   flex-direction: column;
   justify-content: space-between;
 }
@@ -36,21 +37,24 @@
   justify-content: center;
   align-items: center;
   padding: var(--space-6);
+  background-color: var(--surface);
 }
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
-  background: var(--surface);
+  max-width: 400px;
+  background: var(--surface-raised);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-8);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xs);
 }
 
-@media (max-width: 575px) {
-  .auth-card {
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
-  }
+.auth-demo-hint {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
 }
