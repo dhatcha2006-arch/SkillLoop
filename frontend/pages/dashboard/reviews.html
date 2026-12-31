@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ratings &amp; Reviews — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Ratings &amp; Reviews — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,37 +18,46 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content">
+      <main class="app-content" id="main-content">
         <div class="row g-4">
-          <div class="col-lg-7">
-            <div class="sl-card p-4 mb-4">
-              <h2 class="h5 fw-bold mb-3">Received Reviews (4.9 avg)</h2>
-              <div class="p-3 rounded-3 border mb-3">
-                <div class="d-flex justify-content-between small fw-bold mb-1"><span>Maya Lin</span><span class="text-warning"><i class="bi bi-star-fill"></i> 5.0</span></div>
-                <p class="small mb-0">"Aarav's Figma component critique transformed our entire design system."</p>
+          <div class="col-lg-8">
+            <div class="sl-card p-3 mb-3 d-flex flex-wrap align-items-center gap-4">
+              <div class="text-center px-3">
+                <div class="h2 fw-bold tabular-nums mb-0">4.9</div>
+                <div class="text-warning-custom small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <div class="text-muted-custom" style="font-size:11px;">28 total reviews</div>
               </div>
-              <div class="p-3 rounded-3 border">
-                <div class="d-flex justify-content-between small fw-bold mb-1"><span>Lucas Vance</span><span class="text-warning"><i class="bi bi-star-fill"></i> 4.8</span></div>
-                <p class="small mb-0">"Super patient and structured HTML/CSS walkthroughs."</p>
+              <div class="flex-grow-1 d-flex flex-column gap-1" style="min-width:180px;">
+                <div class="d-flex align-items-center gap-2 small"><span class="tabular-nums" style="width:24px;">5★</span><div class="sl-progress flex-grow-1"><div class="sl-progress-bar" style="width:86%;"></div></div><span class="tabular-nums text-muted-custom" style="width:32px;text-align:right;">86%</span></div>
+                <div class="d-flex align-items-center gap-2 small"><span class="tabular-nums" style="width:24px;">4★</span><div class="sl-progress flex-grow-1"><div class="sl-progress-bar" style="width:14%;background:var(--link);"></div></div><span class="tabular-nums text-muted-custom" style="width:32px;text-align:right;">14%</span></div>
+                <div class="d-flex align-items-center gap-2 small"><span class="tabular-nums" style="width:24px;">3★</span><div class="sl-progress flex-grow-1"><div class="sl-progress-bar" style="width:0%;"></div></div><span class="tabular-nums text-muted-custom" style="width:32px;text-align:right;">0%</span></div>
               </div>
             </div>
+
+            <div class="sl-tabs mb-3">
+              <button type="button" class="sl-tab-btn active" data-rvtab="received">Received <span class="sl-tab-count" id="rcvCnt">4</span></button>
+              <button type="button" class="sl-tab-btn" data-rvtab="given">Given <span class="sl-tab-count" id="gvnCnt">2</span></button>
+            </div>
+            <div class="sl-table-card"><div class="sl-divider-y" id="reviewsMount"></div></div>
           </div>
-          <div class="col-lg-5">
-            <form class="sl-card p-4" data-sl-validate data-success-msg="Review submitted!">
-              <h2 class="h5 fw-bold mb-3">Leave a Review</h2>
-              <div class="mb-3">
-                <label class="sl-label">Partner</label>
-                <select class="sl-select"><option>Maya Lin</option><option>Lucas Vance</option></select>
-              </div>
+
+          <div class="col-lg-4">
+            <form class="sl-card p-4" id="newReviewForm">
+              <h2 class="h6 fw-semibold mb-3">Leave a peer review</h2>
+              <div class="mb-3"><label class="sl-label" for="rvPartner">Partner</label><select id="rvPartner" class="sl-select"><option>Maya Lin</option><option>Lucas Vance</option><option>Daniel Okafor</option></select></div>
+              <div class="mb-3"><label class="sl-label" for="rvSkill">Skill exchanged</label><input id="rvSkill" class="sl-input" required placeholder="e.g. Python & Flask APIs"></div>
               <div class="mb-3">
                 <label class="sl-label">Rating</label>
-                <select class="sl-select"><option>5 Stars — Excellent</option><option>4 Stars — Very Good</option><option>3 Stars — Good</option></select>
+                <div class="d-flex gap-1" id="starPicker">
+                  <button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" data-star="1">1★</button>
+                  <button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" data-star="2">2★</button>
+                  <button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" data-star="3">3★</button>
+                  <button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" data-star="4">4★</button>
+                  <button type="button" class="btn-sl btn-sl-primary btn-sl-sm btn-sl-sm-compact" data-star="5">5★</button>
+                </div>
               </div>
-              <div class="mb-3">
-                <label class="sl-label">Feedback</label>
-                <textarea class="sl-textarea" rows="3" required placeholder="Share how the session went..."></textarea>
-              </div>
-              <button type="submit" class="btn-sl btn-sl-primary w-100">Submit Review</button>
+              <div class="mb-3"><label class="sl-label" for="rvComment">Feedback</label><textarea id="rvComment" class="sl-textarea" rows="3" required placeholder="How helpful and prepared was your partner?"></textarea></div>
+              <button type="submit" class="btn-sl btn-sl-primary w-100">Submit review</button>
             </form>
           </div>
         </div>
@@ -55,8 +65,61 @@
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => SkillLoopComponents.renderUserDashboardShell('reviews', 'Ratings & Reviews'));</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SkillLoopComponents.renderUserDashboardShell('reviews', 'Ratings & Reviews');
+      const data = { received: [...SkillLoopData.reviews.received], given: [...SkillLoopData.reviews.given] };
+      let tab = 'received';
+      let stars = 5;
+
+      function render() {
+        document.getElementById('rcvCnt').textContent = data.received.length;
+        document.getElementById('gvnCnt').textContent = data.given.length;
+        document.getElementById('reviewsMount').innerHTML = data[tab].map(r => `
+          <div class="p-3 p-md-4">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+              <div class="d-flex align-items-center gap-2">
+                <span class="sl-avatar sl-avatar-xs sl-avatar-tint-2">${r.initials}</span>
+                <strong class="small">${r.author}</strong>
+                <span class="sl-tag-chip">${r.skill}</span>
+              </div>
+              <span class="small text-warning-custom tabular-nums">${'★'.repeat(r.rating)} <span class="text-muted-custom ms-1">${r.date}</span></span>
+            </div>
+            <p class="small mb-0 mt-2">${SkillLoopApp.escapeHtml(r.comment)}</p>
+          </div>`).join('');
+      }
+
+      document.querySelectorAll('[data-rvtab]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-rvtab]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); tab = b.dataset.rvtab; render();
+      }));
+
+      document.querySelectorAll('#starPicker [data-star]').forEach(b => b.addEventListener('click', () => {
+        stars = Number(b.dataset.star);
+        document.querySelectorAll('#starPicker [data-star]').forEach(x => {
+          x.className = Number(x.dataset.star) === stars ? 'btn-sl btn-sl-primary btn-sl-sm btn-sl-sm-compact' : 'btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact';
+        });
+      }));
+
+      document.getElementById('newReviewForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const partner = document.getElementById('rvPartner').value;
+        data.given.unshift({
+          id: 'rev_' + Date.now(), author: partner, initials: partner.split(' ').map(s => s[0]).join(''),
+          rating: stars, skill: document.getElementById('rvSkill').value.trim(),
+          date: 'Just now', comment: document.getElementById('rvComment').value.trim()
+        });
+        tab = 'given';
+        document.querySelectorAll('[data-rvtab]').forEach(x => x.classList.toggle('active', x.dataset.rvtab === 'given'));
+        e.target.reset();
+        render();
+        SkillLoopApp.showToast(`Review submitted for ${partner}!`, 'success');
+      });
+      render();
+    });
+  </script>
 </body>
 </html>

@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Achievements — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Achievements — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,25 +18,59 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content">
-        <div class="sl-card p-4 mb-4 d-flex justify-content-between align-items-center">
+      <main class="app-content" id="main-content">
+        <div class="sl-card-muted p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div>
-            <div class="small text-muted-custom">Total Reputation</div>
-            <div class="h2 fw-bold tabular-nums mb-0" style="color: var(--primary);">1,420 pts</div>
+            <div class="text-muted-custom small">Reputation score</div>
+            <div class="h3 fw-bold tabular-nums mb-0">1,420 pts <span class="sl-badge sl-badge-success ms-2">Top 5% mentor</span></div>
           </div>
-          <span class="sl-badge sl-badge-success">Top 5% Mentor</span>
+          <div style="min-width:220px;">
+            <div class="d-flex justify-content-between small mb-1"><span>Next tier: Guide</span><span class="tabular-nums">1,420 / 1,600</span></div>
+            <div class="sl-progress"><div class="sl-progress-bar" style="width:88%;"></div></div>
+          </div>
         </div>
-        <div class="row g-4">
-          <div class="col-md-4"><div class="sl-card p-4 text-center"><i class="bi bi-award fs-1 text-success mb-2 d-block"></i><h3 class="h6 fw-bold">Consistent Mentor</h3><p class="small text-muted-custom mb-0">Completed 10+ teaching sessions</p></div></div>
-          <div class="col-md-4"><div class="sl-card p-4 text-center"><i class="bi bi-lightning-charge fs-1 text-warning mb-2 d-block"></i><h3 class="h6 fw-bold">Fast Responder</h3><p class="small text-muted-custom mb-0">Replies to requests within 4 hours</p></div></div>
-          <div class="col-md-4"><div class="sl-card p-4 text-center opacity-50"><i class="bi bi-trophy fs-1 text-muted mb-2 d-block"></i><h3 class="h6 fw-bold">Polyglot Learner</h3><p class="small text-muted-custom mb-0">Complete 5 sessions in 3 categories (Locked)</p></div></div>
-        </div>
+
+        <div class="row g-3 mb-4" id="badgeGrid"></div>
+
+        <section class="sl-table-card">
+          <div class="sl-card-header"><h2 class="h6 fw-semibold mb-0">Reputation breakdown</h2></div>
+          <table class="sl-table">
+            <thead><tr><th>Milestone</th><th>Category</th><th>Status</th><th class="num">Points</th></tr></thead>
+            <tbody id="badgeTable"></tbody>
+          </table>
+        </section>
       </main>
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => SkillLoopComponents.renderUserDashboardShell('achievements', 'Achievements'));</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SkillLoopComponents.renderUserDashboardShell('achievements', 'Achievements');
+      document.getElementById('badgeGrid').innerHTML = SkillLoopData.achievements.map(a => `
+        <div class="col-md-6 col-lg-4">
+          <div class="sl-card p-3 h-100 ${a.earned ? '' : 'bg-surface'}">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <span class="sl-avatar ${a.earned ? 'sl-avatar-tint-2' : ''}"><i class="bi ${a.icon}"></i></span>
+              <span class="sl-badge ${a.earned ? 'sl-badge-success' : 'sl-badge-neutral'}">${a.earned ? 'Earned' : 'Locked'}</span>
+            </div>
+            <h3 class="h6 fw-semibold mb-1">${a.title}</h3>
+            <p class="small text-muted-custom mb-2">${a.desc}</p>
+            ${a.earned ? `<div class="text-muted-custom" style="font-size:11px;">Unlocked ${a.date} &middot; +${a.points} pts</div>`
+              : `<div class="d-flex align-items-center gap-2"><div class="sl-progress flex-grow-1"><div class="sl-progress-bar" style="width:${a.progress}%;background:var(--link);"></div></div><span class="small tabular-nums text-muted-custom">${a.progress}%</span></div>`}
+          </div>
+        </div>`).join('');
+
+      document.getElementById('badgeTable').innerHTML = SkillLoopData.achievements.map(a => `
+        <tr>
+          <td><strong>${a.title}</strong></td>
+          <td><span class="sl-tag-chip">${a.category}</span></td>
+          <td><span class="sl-badge ${a.earned ? 'sl-badge-success' : 'sl-badge-neutral'}">${a.earned ? 'Earned' : 'In progress'}</span></td>
+          <td class="num">+${a.points}</td>
+        </tr>`).join('');
+    });
+  </script>
 </body>
 </html>

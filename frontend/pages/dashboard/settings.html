@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Settings — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Settings — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,35 +18,96 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content" style="max-width: 820px;">
-        <form class="sl-card p-4 mb-4" data-sl-validate data-success-msg="Account settings saved!">
-          <h2 class="h5 fw-bold mb-3">Account &amp; Privacy</h2>
-          <div class="mb-3">
-            <label class="sl-label">Email Address</label>
-            <input type="email" class="sl-input" required value="aarav.mehta@skillloop.demo">
-          </div>
-          <div class="form-check form-switch mb-2">
-            <input class="form-check-input" type="checkbox" id="pubProfile" checked>
-            <label class="form-check-label small" for="pubProfile">Show my profile in public Explore Skills directory</label>
-          </div>
-          <div class="form-check form-switch mb-4">
-            <input class="form-check-input" type="checkbox" id="emailNotif" checked>
-            <label class="form-check-label small" for="emailNotif">Email me when I receive a new exchange request</label>
-          </div>
-          <button type="submit" class="btn-sl btn-sl-primary btn-sl-sm">Save Preferences</button>
-        </form>
-
-        <div class="sl-card p-4 border-danger">
-          <h2 class="h5 fw-bold text-danger mb-2">Danger Zone</h2>
-          <p class="small text-muted-custom mb-3">Deactivating your account hides your profile and pauses active exchange requests.</p>
-          <button class="btn-sl btn-sl-danger btn-sl-sm" onclick="SkillLoopApp.showToast('Account deactivation requires confirmation (Demo).', 'danger')">Deactivate Account</button>
+      <main class="app-content" id="main-content" style="max-width:920px;">
+        <!-- ADM-07 Logto Tabs + 2-Column Settings -->
+        <div class="sl-tabs mb-4">
+          <button type="button" class="sl-tab-btn active" data-stab="account">Account</button>
+          <button type="button" class="sl-tab-btn" data-stab="privacy">Privacy</button>
+          <button type="button" class="sl-tab-btn" data-stab="notifications">Notifications</button>
+          <button type="button" class="sl-tab-btn" data-stab="security">Security</button>
         </div>
+
+        <div id="settingsPane"></div>
       </main>
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => SkillLoopComponents.renderUserDashboardShell('settings', 'Settings'));</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SkillLoopComponents.renderUserDashboardShell('settings', 'Settings');
+      const panes = {
+        account: `<form class="sl-card px-4 py-2 mb-4" data-sl-validate data-success-msg="Account updated (Demo Mode).">
+          <div class="sl-settings-row">
+            <div><h2 class="h6 fw-semibold mb-1">Account email</h2><p class="small text-muted-custom mb-0">Used for login and session reminders.</p></div>
+            <div><label class="sl-label" for="stEmail">Email</label><input id="stEmail" type="email" class="sl-input" required value="aarav.mehta@skillloop.demo"></div>
+          </div>
+          <div class="sl-settings-row">
+            <div><h2 class="h6 fw-semibold mb-1">Appearance</h2><p class="small text-muted-custom mb-0">Exact COL-03 Shopify Polaris light &amp; dark palettes.</p></div>
+            <div><button type="button" class="btn-sl btn-sl-outline" onclick="SkillLoopApp.toggleTheme()"><i class="bi bi-circle-half"></i> Toggle light / dark theme</button></div>
+          </div>
+          <div class="py-3 text-end"><button type="submit" class="btn-sl btn-sl-primary">Save changes</button></div>
+        </form>
+        <div class="sl-card p-4" style="border-color:var(--danger-border);">
+          <h2 class="h6 fw-semibold text-danger-custom mb-1">Deactivate account</h2>
+          <p class="small text-muted-custom mb-3">Hides your profile from Explore Skills and pauses pending swap requests.</p>
+          <button type="button" class="btn-sl btn-sl-danger-outline btn-sl-sm" id="deactivateBtn">Deactivate account...</button>
+        </div>`,
+        privacy: `<div class="sl-card px-4 py-2">
+          <div class="sl-settings-row">
+            <div><h2 class="h6 fw-semibold mb-1">Directory visibility</h2><p class="small text-muted-custom mb-0">Control whether non-members see your skills.</p></div>
+            <div class="d-flex flex-column gap-2">
+              <label class="form-check form-switch mb-0 small"><input class="form-check-input" type="checkbox" checked> Show profile in public Explore Skills</label>
+              <label class="form-check form-switch mb-0 small"><input class="form-check-input" type="checkbox" checked> Show approximate timezone to matches</label>
+              <label class="form-check form-switch mb-0 small"><input class="form-check-input" type="checkbox"> Allow requests from unverified emails</label>
+            </div>
+          </div>
+        </div>`,
+        notifications: `<div class="sl-card px-4 py-2">
+          <div class="sl-settings-row">
+            <div><h2 class="h6 fw-semibold mb-1">Email &amp; inbox alerts</h2><p class="small text-muted-custom mb-0">Keep urgent reminders without noisy digests.</p></div>
+            <div class="d-flex flex-column gap-2">
+              <label class="form-check form-switch mb-0 small"><input class="form-check-input" type="checkbox" checked> Incoming exchange requests</label>
+              <label class="form-check form-switch mb-0 small"><input class="form-check-input" type="checkbox" checked> Session reminder (1 hour prior)</label>
+              <label class="form-check form-switch mb-0 small"><input class="form-check-input" type="checkbox"> Weekly community digest</label>
+            </div>
+          </div>
+        </div>`,
+        security: `<form class="sl-card px-4 py-2" data-sl-validate data-success-msg="Password updated (Demo Mode).">
+          <div class="sl-settings-row">
+            <div><h2 class="h6 fw-semibold mb-1">Change password</h2><p class="small text-muted-custom mb-0">Use a unique password of 8+ characters.</p></div>
+            <div class="d-flex flex-column gap-3">
+              <div><label class="sl-label" for="pwOld">Current password</label><input id="pwOld" type="password" class="sl-input" required></div>
+              <div><label class="sl-label" for="pwNew">New password</label><input id="pwNew" type="password" class="sl-input" required></div>
+              <div><label class="sl-label" for="pwConf">Confirm new password</label><input id="pwConf" type="password" class="sl-input" required data-match="pwNew"><div class="sl-error-msg">Passwords must match.</div></div>
+            </div>
+          </div>
+          <div class="py-3 text-end"><button type="submit" class="btn-sl btn-sl-primary">Update password</button></div>
+        </form>`
+      };
+
+      const mount = document.getElementById('settingsPane');
+      function load(key) {
+        mount.innerHTML = panes[key];
+        SkillLoopApp.initFormValidation();
+        const db = document.getElementById('deactivateBtn');
+        if (db) {
+          db.addEventListener('click', () => SkillLoopApp.confirmAction({
+            title: 'Deactivate account?',
+            body: 'Your profile will be hidden from Explore Skills and active requests will pause. This is simulated in Demo Mode.',
+            confirmLabel: 'Deactivate',
+            danger: true,
+            onConfirm: () => SkillLoopApp.showToast('Account deactivation simulated.', 'warning')
+          }));
+        }
+      }
+      load('account');
+      document.querySelectorAll('[data-stab]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-stab]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); load(b.dataset.stab);
+      }));
+    });
+  </script>
 </body>
 </html>
