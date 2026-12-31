@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Profile — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>My Profile — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,68 +18,72 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content">
-        <div class="sl-card p-4 p-md-5 mb-4">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
-            <div class="d-flex align-items-center gap-4">
-              <div class="sl-avatar sl-avatar-xl">AM</div>
+      <main class="app-content" id="main-content">
+        <div class="profile-layout">
+          <aside class="sl-card p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sl-avatar sl-avatar-xl sl-avatar-tint-1"><img src="../../assets/img/avatar-aarav.jpg" alt="Aarav Mehta"></span>
               <div>
-                <h2 class="h3 fw-bold mb-1">Aarav Mehta</h2>
-                <p class="text-muted-custom mb-2">Product Designer &amp; Frontend Mentor &middot; Bengaluru, India</p>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="sl-badge sl-badge-success"><i class="bi bi-star-fill"></i> 4.9 (28 reviews)</span>
-                  <span class="sl-badge sl-badge-primary">1,420 Reputation</span>
-                </div>
+                <h1 class="h5 fw-bold mb-0">Aarav Mehta</h1>
+                <div class="small text-muted-custom">@aarav.m</div>
               </div>
             </div>
-            <a href="edit-profile.html" class="btn-sl btn-sl-primary"><i class="bi bi-pencil"></i> Edit Profile</a>
-          </div>
-        </div>
+            <p class="small mb-3">Product Designer focused on design systems, accessible HTML/CSS, and usability testing. Learning Python &amp; SQL via peer swaps.</p>
+            <a href="edit-profile.html" class="btn-sl btn-sl-outline w-100 mb-3"><i class="bi bi-pencil"></i> Edit profile</a>
+            <div class="d-flex flex-column gap-2 small text-muted-custom border-top border-muted-custom pt-3">
+              <span><i class="bi bi-briefcase me-2"></i>Lead Product Designer, FinStack</span>
+              <span><i class="bi bi-mortarboard me-2"></i>B.Des, IIT Bombay</span>
+              <span><i class="bi bi-geo-alt me-2"></i>Bengaluru, India (IST)</span>
+              <span><i class="bi bi-translate me-2"></i>English, Hindi, Tamil</span>
+              <span><i class="bi bi-star-fill text-warning-custom me-2"></i>4.9 (28 reviews) &middot; 1,420 pts</span>
+            </div>
+          </aside>
 
-        <div class="row g-4">
-          <div class="col-lg-8">
-            <div class="sl-card p-4 mb-4">
-              <h3 class="h5 fw-bold mb-3">About</h3>
-              <p class="mb-0">Senior Product Designer with 6 years of experience in design systems, Figma, and accessible HTML/CSS. Looking to exchange UI/UX mentoring for Python backend &amp; data visualization skills.</p>
+          <section>
+            <div class="sl-tabs mb-3">
+              <button type="button" class="sl-tab-btn active" data-tab="overview">Overview</button>
+              <button type="button" class="sl-tab-btn" data-tab="experience">Experience &amp; Education</button>
+              <button type="button" class="sl-tab-btn" data-tab="interests">Interests &amp; Languages</button>
             </div>
-            <div class="sl-card p-4">
-              <h3 class="h5 fw-bold mb-3">Experience &amp; Education</h3>
-              <div class="mb-3">
-                <div class="fw-semibold">Lead Product Designer at FinStack</div>
-                <div class="small text-muted-custom">6+ years experience</div>
-              </div>
-              <div>
-                <div class="fw-semibold">B.Des in Interaction Design</div>
-                <div class="small text-muted-custom">IIT Bombay</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4">
-            <div class="sl-card p-4 mb-4">
-              <h3 class="h5 fw-bold mb-3">Languages</h3>
-              <div class="d-flex flex-wrap gap-2">
-                <span class="sl-badge sl-badge-neutral">English</span>
-                <span class="sl-badge sl-badge-neutral">Hindi</span>
-                <span class="sl-badge sl-badge-neutral">Tamil</span>
-              </div>
-            </div>
-            <div class="sl-card p-4">
-              <h3 class="h5 fw-bold mb-3">Interests</h3>
-              <div class="d-flex flex-wrap gap-2">
-                <span class="sl-badge sl-badge-primary">Design Systems</span>
-                <span class="sl-badge sl-badge-primary">Python</span>
-                <span class="sl-badge sl-badge-primary">Data Visualization</span>
-                <span class="sl-badge sl-badge-primary">Photography</span>
-              </div>
-            </div>
-          </div>
+            <div id="profileTabMount"></div>
+          </section>
         </div>
       </main>
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => SkillLoopComponents.renderUserDashboardShell('profile', 'My Profile'));</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SkillLoopComponents.renderUserDashboardShell('profile', 'My Profile');
+      const u = SkillLoopData.currentUser;
+      const panes = {
+        overview: `<div class="row g-3">
+          <div class="col-md-6"><div class="sl-card p-3 h-100"><div class="d-flex justify-content-between mb-2"><strong class="small">Skills offered</strong><a href="my-skills.html" class="small">Manage</a></div><div class="d-flex flex-column gap-2">${u.skillsOffered.map(s => `<div class="d-flex justify-content-between small"><span>${s.name}</span><span class="sl-badge sl-badge-success">${s.level}</span></div>`).join('')}</div></div></div>
+          <div class="col-md-6"><div class="sl-card p-3 h-100"><div class="d-flex justify-content-between mb-2"><strong class="small">Skills wanted</strong><a href="progress.html" class="small">Tracks</a></div><div class="d-flex flex-column gap-2">${u.skillsWanted.map(s => `<div class="small"><div class="d-flex justify-content-between mb-1"><span>${s.name}</span><span class="tabular-nums text-muted-custom">${s.progress}%</span></div><div class="sl-progress"><div class="sl-progress-bar" style="width:${s.progress}%;background:var(--link);"></div></div></div>`).join('')}</div></div></div>
+          <div class="col-12"><div class="sl-card-muted p-3 d-flex justify-content-between align-items-center"><span class="small">Profile completion</span><strong class="small tabular-nums">${u.profileCompletion}%</strong></div></div>
+        </div>`,
+        experience: `<div class="sl-table-card"><div class="sl-divider-y">
+          <div class="p-4"><div class="fw-semibold small">Experience</div><div class="small text-muted-custom">${u.experience}</div></div>
+          <div class="p-4"><div class="fw-semibold small">Education</div><div class="small text-muted-custom">${u.education}</div></div>
+        </div></div>`,
+        interests: `<div class="sl-card p-4">
+          <h2 class="h6 fw-semibold mb-2">Interests</h2>
+          <div class="d-flex flex-wrap gap-2 mb-4">${u.interests.map(i => `<span class="sl-tag-chip">${i}</span>`).join('')}</div>
+          <h2 class="h6 fw-semibold mb-2">Languages</h2>
+          <div class="d-flex flex-wrap gap-2">${u.languages.map(l => `<span class="sl-badge sl-badge-neutral">${l}</span>`).join('')}</div>
+        </div>`
+      };
+      const m = document.getElementById('profileTabMount');
+      m.innerHTML = panes.overview;
+      document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        m.innerHTML = panes[b.dataset.tab];
+      }));
+    });
+  </script>
 </body>
 </html>
