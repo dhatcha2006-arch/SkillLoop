@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edit Profile — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Edit Profile — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,42 +18,35 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content" style="max-width: 820px;">
-        <form class="sl-card p-4 p-md-5" data-sl-validate data-success-msg="Profile updated successfully!" data-redirect="profile.html">
-          <h2 class="h4 fw-bold mb-4">Edit Profile Information</h2>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="sl-label" for="epName">Full Name</label>
-              <input type="text" id="epName" class="sl-input" required value="Aarav Mehta">
+      <main class="app-content" id="main-content" style="max-width:920px;">
+        <!-- ADM-07 Logto Two-Column Settings Layout -->
+        <form class="sl-card px-4 py-2" data-sl-validate data-success-msg="Profile changes saved (Demo Mode)." data-redirect="profile.html">
+          <div class="sl-settings-row">
+            <div><h2 class="h6 fw-semibold mb-1">Public identity</h2><p class="small text-muted-custom mb-0">Shown on your profile and exchange proposals.</p></div>
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="sl-label" for="epName">Full name</label><input id="epName" class="sl-input" required value="Aarav Mehta"><div class="sl-error-msg">Name is required.</div></div>
+              <div class="col-sm-6"><label class="sl-label" for="epLoc">Location</label><input id="epLoc" class="sl-input" required value="Bengaluru, India"><div class="sl-error-msg">Location is required.</div></div>
+              <div class="col-12"><label class="sl-label" for="epBio">Short bio</label><textarea id="epBio" rows="3" class="sl-textarea" required>Product Designer focused on design systems, accessible HTML/CSS, and usability testing.</textarea></div>
             </div>
-            <div class="col-md-6">
-              <label class="sl-label" for="epLocation">Location</label>
-              <input type="text" id="epLocation" class="sl-input" required value="Bengaluru, India">
+          </div>
+          <div class="sl-settings-row">
+            <div><h2 class="h6 fw-semibold mb-1">Background</h2><p class="small text-muted-custom mb-0">Helps partners gauge mentorship depth.</p></div>
+            <div class="row g-3">
+              <div class="col-12"><label class="sl-label" for="epExp">Experience</label><input id="epExp" class="sl-input" value="6+ years (Lead Product Designer, FinStack)"></div>
+              <div class="col-12"><label class="sl-label" for="epEdu">Education</label><input id="epEdu" class="sl-input" value="B.Des in Interaction Design, IIT Bombay"></div>
             </div>
-            <div class="col-12">
-              <label class="sl-label" for="epBio">Bio</label>
-              <textarea id="epBio" rows="4" class="sl-textarea" required>Senior Product Designer with 6 years of experience in design systems, Figma, and accessible HTML/CSS.</textarea>
+          </div>
+          <div class="sl-settings-row">
+            <div><h2 class="h6 fw-semibold mb-1">Matching preferences</h2><p class="small text-muted-custom mb-0">Improves timezone and topic compatibility.</p></div>
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="sl-label" for="epLang">Languages</label><input id="epLang" class="sl-input" value="English, Hindi, Tamil"></div>
+              <div class="col-sm-6"><label class="sl-label" for="epAvail">Availability</label><select id="epAvail" class="sl-select"><option>Weekday Evenings &amp; Saturdays</option><option>Weekends</option><option>Weekday Mornings</option><option>Flexible</option></select></div>
+              <div class="col-12"><label class="sl-label" for="epInt">Interests</label><input id="epInt" class="sl-input" value="Design Systems, Python, Data Visualization"></div>
             </div>
-            <div class="col-md-6">
-              <label class="sl-label" for="epEdu">Education</label>
-              <input type="text" id="epEdu" class="sl-input" value="B.Des in Interaction Design, IIT Bombay">
-            </div>
-            <div class="col-md-6">
-              <label class="sl-label" for="epExp">Experience</label>
-              <input type="text" id="epExp" class="sl-input" value="6+ years (Lead Product Designer)">
-            </div>
-            <div class="col-md-6">
-              <label class="sl-label" for="epLang">Languages</label>
-              <input type="text" id="epLang" class="sl-input" value="English, Hindi, Tamil">
-            </div>
-            <div class="col-md-6">
-              <label class="sl-label" for="epInterests">Interests</label>
-              <input type="text" id="epInterests" class="sl-input" value="Design Systems, Python, Photography">
-            </div>
-            <div class="col-12 pt-3 d-flex gap-2">
-              <button type="submit" class="btn-sl btn-sl-primary">Save Changes</button>
-              <a href="profile.html" class="btn-sl btn-sl-outline">Cancel</a>
-            </div>
+          </div>
+          <div class="py-3 d-flex justify-content-end gap-2">
+            <a href="profile.html" class="btn-sl btn-sl-outline">Cancel</a>
+            <button type="submit" class="btn-sl btn-sl-primary">Save profile</button>
           </div>
         </form>
       </main>
