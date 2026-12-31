@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Messages — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Messages — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,36 +18,60 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content">
-        <div class="chat-layout">
-          <div class="chat-sidebar" id="chatSidebar">
-            <div class="p-3 border-bottom fw-bold">Conversations</div>
-            <div id="chatThreads"></div>
-          </div>
-          <div class="chat-main" id="chatMain">
-            <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-white">
-              <div class="d-flex align-items-center gap-2">
-                <span class="sl-avatar sl-avatar-sm" id="activeChatAvatar">ML</span>
-                <div>
-                  <div class="fw-bold small" id="activeChatName">Maya Lin</div>
-                  <div class="small text-success" style="font-size:0.75rem;" id="activeChatStatus">Online</div>
+      <!-- USR-07 Frappe Helpdesk 3-Pane Conversation + Facts & Timeline Rail -->
+      <main class="app-content app-content-flush" id="main-content">
+        <div class="helpdesk-layout">
+          <!-- Pane 1: Threads List -->
+          <aside class="helpdesk-threads" id="hdThreadsPane" aria-label="Conversations">
+            <div class="p-3 border-bottom border-muted-custom">
+              <div class="sl-input-icon-wrap">
+                <i class="bi bi-search"></i>
+                <input type="text" id="threadSearch" class="sl-input" style="min-height:32px;font-size:12px;" placeholder="Filter conversations...">
+              </div>
+            </div>
+            <div class="helpdesk-threads-list" id="threadsList"></div>
+          </aside>
+
+          <!-- Pane 2: Active Conversation Thread -->
+          <section class="helpdesk-convo is-hidden-mobile" id="hdConvoPane" aria-label="Conversation thread">
+            <div class="px-3 py-2 border-bottom border-muted-custom bg-surface d-flex justify-content-between align-items-center gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <button type="button" class="btn-sl btn-sl-ghost btn-sl-icon d-md-none" id="mobileBackBtn" aria-label="Back to threads"><i class="bi bi-arrow-left"></i></button>
+                <span class="sl-avatar sl-avatar-sm sl-avatar-tint-2" id="hdHeaderAvatar">ML</span>
+                <div class="min-w-0">
+                  <div class="fw-semibold small text-truncate" id="hdHeaderName">Maya Lin</div>
+                  <div class="text-muted-custom" style="font-size:11px;" id="hdHeaderSub">Active Swap &middot; Online</div>
                 </div>
               </div>
-              <a href="sessions.html" class="btn-sl btn-sl-outline btn-sl-sm">Schedule Session</a>
+              <div class="d-flex gap-2">
+                <a href="sessions.html" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact"><i class="bi bi-calendar-plus"></i> Schedule</a>
+                <a href="partner-details.html" class="btn-sl btn-sl-ghost btn-sl-sm btn-sl-sm-compact d-none d-sm-inline-flex">Profile</a>
+              </div>
             </div>
-            <div class="chat-messages" id="chatMessages"></div>
-            <form class="p-3 border-top bg-white d-flex gap-2" id="chatForm">
-              <button type="button" class="btn-sl btn-sl-ghost btn-sl-sm" onclick="SkillLoopApp.showToast('Attachment picker (Demo)', 'default')" aria-label="Attach file">
-                <i class="bi bi-paperclip"></i>
-              </button>
-              <input type="text" id="chatInput" class="sl-input" placeholder="Write a message..." required>
-              <button type="submit" class="btn-sl btn-sl-primary"><i class="bi bi-send"></i></button>
+
+            <div class="helpdesk-messages" id="hdMessagesMount"></div>
+
+            <form class="p-3 border-top border-muted-custom bg-surface" id="hdComposer">
+              <div class="sl-card p-2 d-flex flex-column gap-2">
+                <textarea id="hdInput" class="border-0 bg-transparent w-100" rows="2" placeholder="Write a message (Enter to send)..." style="resize:none;outline:none;color:var(--text);font-size:14px;" required></textarea>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn-sl btn-sl-ghost btn-sl-sm btn-sl-sm-compact" onclick="SkillLoopApp.showToast('Attachment UI ready for backend upload.', 'info')" aria-label="Attach file"><i class="bi bi-paperclip"></i></button>
+                    <button type="button" class="btn-sl btn-sl-ghost btn-sl-sm btn-sl-sm-compact" onclick="SkillLoopApp.showToast('Inserted session checklist snippet.', 'info')" aria-label="Insert checklist"><i class="bi bi-card-checklist"></i></button>
+                  </div>
+                  <button type="submit" class="btn-sl btn-sl-primary btn-sl-sm btn-sl-sm-compact">Send <i class="bi bi-send ms-1"></i></button>
+                </div>
+              </div>
             </form>
-          </div>
+          </section>
+
+          <!-- Pane 3: Right Facts & Timeline Rail (USR-07 signature!) -->
+          <aside class="helpdesk-facts-rail" id="hdFactsRail" aria-label="Exchange details and timeline"></aside>
         </div>
       </main>
     </div>
   </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
@@ -57,56 +82,131 @@
       const convs = SkillLoopData.conversations;
       let activeIdx = 0;
 
+      const threadsPane = document.getElementById('hdThreadsPane');
+      const convoPane = document.getElementById('hdConvoPane');
+
       function renderThreads() {
-        document.getElementById('chatThreads').innerHTML = convs.map((c, idx) => `
-          <div class="chat-thread-item ${idx === activeIdx ? 'active' : ''}" onclick="selectThread(${idx})">
-            <div class="sl-avatar sl-avatar-sm">${c.initials}</div>
-            <div class="min-w-0 flex-grow-1">
-              <div class="d-flex justify-content-between small fw-bold">
-                <span>${c.partner}</span>
-                <span class="text-muted-custom fw-normal">${c.time}</span>
+        const q = document.getElementById('threadSearch').value.trim().toLowerCase();
+        document.getElementById('threadsList').innerHTML = convs
+          .map((c, idx) => ({ c, idx }))
+          .filter(({ c }) => !q || c.partner.toLowerCase().includes(q) || c.lastMsg.toLowerCase().includes(q))
+          .map(({ c, idx }) => `
+            <div class="chat-thread-item ${idx === activeIdx ? 'active' : ''}" data-thread="${idx}" role="button" tabindex="0">
+              <span class="sl-avatar sl-avatar-sm sl-avatar-tint-${c.tint}">${c.initials}</span>
+              <div class="min-w-0 flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center gap-1 mb-1">
+                  <strong class="small text-truncate">${c.partner}</strong>
+                  <span class="text-muted-custom" style="font-size:10px;">${c.time}</span>
+                </div>
+                <div class="text-muted-custom text-truncate" style="font-size:12px;">${SkillLoopApp.escapeHtml(c.lastMsg)}</div>
               </div>
-              <div class="small text-muted-custom text-truncate">${c.lastMsg}</div>
-            </div>
-          </div>
-        `).join('');
+              ${c.unread ? `<span class="feed-unread-dot"></span>` : ''}
+            </div>`).join('');
+
+        document.querySelectorAll('[data-thread]').forEach(el => {
+          const open = () => {
+            activeIdx = Number(el.dataset.thread);
+            convs[activeIdx].unread = 0;
+            threadsPane.classList.add('is-hidden-mobile');
+            convoPane.classList.remove('is-hidden-mobile');
+            renderAll();
+          };
+          el.addEventListener('click', open);
+          el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+        });
       }
 
-      function renderMessages() {
+      function renderConversation() {
         const c = convs[activeIdx];
-        document.getElementById('activeChatAvatar').textContent = c.initials;
-        document.getElementById('activeChatName').textContent = c.partner;
-        document.getElementById('activeChatStatus').textContent = c.online ? 'Online' : 'Offline';
-        const box = document.getElementById('chatMessages');
+        document.getElementById('hdHeaderAvatar').innerHTML = c.initials === 'ML'
+          ? '<img src="../../assets/img/avatar-maya.jpg" alt="Maya Lin">'
+          : c.initials === 'LV'
+          ? '<img src="../../assets/img/avatar-lucas.jpg" alt="Lucas Vance">'
+          : c.initials;
+        document.getElementById('hdHeaderName').textContent = c.partner;
+        document.getElementById('hdHeaderSub').innerHTML = `${c.status} &middot; ${c.online ? '<span class="text-success-custom">Online</span>' : 'Offline'}`;
+        const box = document.getElementById('hdMessagesMount');
         box.innerHTML = c.messages.map(m => `
-          <div class="chat-bubble ${m.sender === 'me' ? 'chat-bubble-me' : 'chat-bubble-them'}">
-            <div>${m.text}</div>
-            <div class="chat-meta">${m.time}</div>
-          </div>
-        `).join('');
+          <article class="hd-msg-card ${m.sender === 'me' ? 'is-me' : ''}">
+            <div class="hd-msg-header">
+              <div class="d-flex align-items-center gap-2">
+                <span class="sl-avatar sl-avatar-xs ${m.sender === 'me' ? 'sl-avatar-tint-1' : 'sl-avatar-tint-' + c.tint}">${m.initials}</span>
+                <strong class="small">${m.author}</strong>
+                ${m.sender === 'me' ? '<span class="sl-tag-chip">You</span>' : ''}
+              </div>
+              <span class="text-muted-custom tabular-nums" style="font-size:11px;">${m.time}</span>
+            </div>
+            <p class="small mb-0" style="color:var(--text);">${SkillLoopApp.escapeHtml(m.text)}</p>
+          </article>`).join('');
         box.scrollTop = box.scrollHeight;
       }
 
-      window.selectThread = (idx) => {
-        activeIdx = idx;
-        renderThreads();
-        renderMessages();
-      };
+      function renderFacts() {
+        const c = convs[activeIdx];
+        document.getElementById('hdFactsRail').innerHTML = `
+          <div class="d-flex align-items-center gap-2 pb-3 border-bottom border-muted-custom">
+            <span class="sl-avatar sl-avatar-tint-${c.tint}">${c.initials}</span>
+            <div class="min-w-0">
+              <div class="fw-semibold small text-truncate">${c.partner}</div>
+              <div class="text-muted-custom" style="font-size:11px;">${c.id} &middot; ${c.role}</div>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2 pb-3 border-bottom border-muted-custom">
+            <div class="hd-fact-row"><span class="hd-fact-label">Status</span><span><span class="sl-badge sl-badge-success">${c.status}</span></span></div>
+            <div class="hd-fact-row"><span class="hd-fact-label">Match</span><span class="fw-semibold tabular-nums">${c.matchScore}% compatible</span></div>
+            <div class="hd-fact-row"><span class="hd-fact-label">Schedule</span><span class="small">${c.priority}</span></div>
+            <div class="hd-fact-row"><span class="hd-fact-label">They teach</span><span class="small">${c.offering}</span></div>
+            <div class="hd-fact-row"><span class="hd-fact-label">They learn</span><span class="small">${c.wanting}</span></div>
+          </div>
+          <div class="pb-3 border-bottom border-muted-custom">
+            <div class="fw-semibold small mb-2">Milestone timeline</div>
+            <div class="sl-timeline">
+              ${c.timeline.map(t => `
+                <div class="sl-timeline-item">
+                  <span class="sl-timeline-dot ${t.done ? 'is-success' : ''}"></span>
+                  <div class="small fw-medium">${t.label}</div>
+                  <div class="text-muted-custom" style="font-size:11px;">${t.time}</div>
+                </div>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="fw-semibold small mb-2">Related notes</div>
+            <div class="d-flex flex-column gap-1">
+              ${c.related.map(r => `<a href="progress.html" class="small"><i class="bi bi-file-earmark-text me-1"></i>${r}</a>`).join('')}
+            </div>
+          </div>`;
+      }
 
-      document.getElementById('chatForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('chatInput');
-        const text = input.value.trim();
-        if (!text) return;
-        convs[activeIdx].messages.push({ sender: 'me', text, time: 'Just now' });
-        convs[activeIdx].lastMsg = text;
-        input.value = '';
-        renderThreads();
-        renderMessages();
+      function renderAll() { renderThreads(); renderConversation(); renderFacts(); }
+
+      document.getElementById('mobileBackBtn').addEventListener('click', () => {
+        threadsPane.classList.remove('is-hidden-mobile');
+        convoPane.classList.add('is-hidden-mobile');
       });
 
-      renderThreads();
-      renderMessages();
+      document.getElementById('threadSearch').addEventListener('input', renderThreads);
+
+      const input = document.getElementById('hdInput');
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          document.getElementById('hdComposer').requestSubmit();
+        }
+      });
+
+      document.getElementById('hdComposer').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        convs[activeIdx].messages.push({ id: 'm_' + Date.now(), author: 'Aarav Mehta', initials: 'AM', sender: 'me', time: 'Just now', text });
+        convs[activeIdx].lastMsg = text;
+        convs[activeIdx].time = 'Now';
+        input.value = '';
+        renderThreads();
+        renderConversation();
+      });
+
+      renderAll();
     });
   </script>
 </body>
