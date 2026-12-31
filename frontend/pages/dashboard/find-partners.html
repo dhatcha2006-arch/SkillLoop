@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Find Learning Partners — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,80 +18,198 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content">
-        <div class="sl-card p-3 p-md-4 mb-4">
-          <div class="row g-3">
-            <div class="col-md-5">
-              <input type="text" id="partnerSearch" class="sl-input" placeholder="Search by name or skill...">
+      <main class="app-content" id="main-content">
+        <!-- Search & Filter Toolbar (USR-06 structured discovery) -->
+        <div class="sl-card-muted p-3 mb-4">
+          <div class="row g-2 align-items-end">
+            <div class="col-lg-4">
+              <label class="sl-label small mb-1" for="fpSearch">Search skills or partner</label>
+              <div class="sl-input-icon-wrap">
+                <i class="bi bi-search"></i>
+                <input type="text" id="fpSearch" class="sl-input" placeholder="e.g. Flask, SQL, Figma...">
+              </div>
             </div>
-            <div class="col-md-4">
-              <select id="availFilter" class="sl-select">
-                <option value="all">Any Availability</option>
+            <div class="col-sm-4 col-lg-2">
+              <label class="sl-label small mb-1" for="fpCat">Category</label>
+              <select id="fpCat" class="sl-select">
+                <option value="all">All</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Data">Data</option>
+                <option value="Languages">Languages</option>
+                <option value="Product">Product</option>
+                <option value="Audio">Audio</option>
+              </select>
+            </div>
+            <div class="col-sm-4 col-lg-2">
+              <label class="sl-label small mb-1" for="fpAvail">Availability</label>
+              <select id="fpAvail" class="sl-select">
+                <option value="all">Any</option>
                 <option value="Weekends">Weekends</option>
                 <option value="Weekday">Weekdays</option>
                 <option value="Flexible">Flexible</option>
               </select>
             </div>
-            <div class="col-md-3">
-              <select id="sortFilter" class="sl-select">
-                <option value="match">Sort: Compatibility</option>
-                <option value="rating">Sort: Highest Rated</option>
+            <div class="col-sm-4 col-lg-2">
+              <label class="sl-label small mb-1" for="fpMinMatch">Min match: <span id="fpMinMatchVal" class="tabular-nums">70%</span></label>
+              <div class="d-flex align-items-center" style="min-height:36px;">
+                <input type="range" id="fpMinMatch" class="form-range m-0" min="50" max="95" step="5" value="70">
+              </div>
+            </div>
+            <div class="col-lg-2">
+              <label class="sl-label small mb-1" for="fpSort">Sort by</label>
+              <select id="fpSort" class="sl-select">
+                <option value="match">Compatibility</option>
+                <option value="rating">Highest rated</option>
+                <option value="sessions">Most sessions</option>
               </select>
             </div>
           </div>
         </div>
 
-        <div class="row g-4" id="partnersGrid"></div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="small text-muted-custom tabular-nums" id="fpCount">8 partners</div>
+          <div class="sl-segmented" role="group" aria-label="View mode">
+            <button type="button" class="sl-seg-btn active" data-fp-view="grid"><i class="bi bi-grid"></i> Cards</button>
+            <button type="button" class="sl-seg-btn" data-fp-view="table"><i class="bi bi-table"></i> Compare</button>
+          </div>
+        </div>
+
+        <div id="fpResults"></div>
       </main>
     </div>
   </div>
+
+  <!-- Exchange Request Modal -->
+  <div class="modal fade" id="reqPartnerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="reqPartnerForm">
+        <div class="modal-header"><h5 class="modal-title fw-semibold" id="reqPartnerTitle">Send exchange request</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body d-flex flex-column gap-3">
+          <div><label class="sl-label">You teach</label><select class="sl-select"><option>Figma &amp; Design Systems</option><option>HTML5 / CSS3 Architecture</option><option>UX Research &amp; Usability Testing</option></select></div>
+          <div><label class="sl-label">You learn</label><input class="sl-input" id="reqPartnerSkill" required></div>
+          <div><label class="sl-label">Message</label><textarea class="sl-textarea" rows="3" required placeholder="Propose session time and learning goal..."></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-sl btn-sl-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn-sl btn-sl-primary">Send request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      SkillLoopComponents.renderUserDashboardShell('find-partners', 'Find Learning Partners');
-      const grid = document.getElementById('partnersGrid');
-      const search = document.getElementById('partnerSearch');
-      const avail = document.getElementById('availFilter');
+      SkillLoopComponents.renderUserDashboardShell('find-partners', 'Find Partners');
+      let view = 'grid';
+      let targetName = '';
+
+      const searchEl = document.getElementById('fpSearch');
+      const catEl = document.getElementById('fpCat');
+      const availEl = document.getElementById('fpAvail');
+      const minEl = document.getElementById('fpMinMatch');
+      const sortEl = document.getElementById('fpSort');
+
+      window.openReqModal = (name, skill) => {
+        targetName = name;
+        document.getElementById('reqPartnerTitle').textContent = `Request swap with ${name}`;
+        document.getElementById('reqPartnerSkill').value = skill;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('reqPartnerModal')).show();
+      };
 
       function render() {
-        const q = search.value.toLowerCase();
-        const a = avail.value;
-        const list = SkillLoopData.partners.filter(p =>
-          (p.name.toLowerCase().includes(q) || p.teaches.some(t => t.toLowerCase().includes(q))) &&
-          (a === 'all' || p.availability.includes(a))
-        );
-        grid.innerHTML = list.map(p => `
-          <div class="col-md-6">
-            <div class="sl-card sl-card-interactive p-4 h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div class="d-flex justify-content-between align-items-start mb-3">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="sl-avatar">${p.initials}</div>
-                    <div>
-                      <div class="fw-bold">${p.name}</div>
-                      <div class="small text-muted-custom">${p.title} &middot; ${p.location}</div>
+        document.getElementById('fpMinMatchVal').textContent = minEl.value + '%';
+        const q = searchEl.value.trim().toLowerCase();
+        const cat = catEl.value;
+        const av = availEl.value;
+        const minM = Number(minEl.value);
+        const sort = sortEl.value;
+
+        const list = SkillLoopData.partners
+          .filter(p => (cat === 'all' || p.category === cat) &&
+            (av === 'all' || p.availability.includes(av)) &&
+            p.matchScore >= minM &&
+            (!q || p.name.toLowerCase().includes(q) || p.teaches.some(t => t.toLowerCase().includes(q)) || p.wants.some(w => w.toLowerCase().includes(q))))
+          .sort((a, b) => sort === 'rating' ? b.rating - a.rating : sort === 'sessions' ? b.sessionsDone - a.sessionsDone : b.matchScore - a.matchScore);
+
+        document.getElementById('fpCount').textContent = `Showing ${list.length} of ${SkillLoopData.partners.length} partners`;
+
+        const mount = document.getElementById('fpResults');
+        if (!list.length) {
+          mount.innerHTML = `<div class="sl-state-box"><i class="bi bi-sliders"></i><h2 class="h6 fw-semibold mb-1">No partners match these filters</h2><p class="small text-muted-custom mb-3">Lower the minimum compatibility score or clear search terms.</p><button type="button" class="btn-sl btn-sl-outline btn-sl-sm" id="fpResetBtn">Reset all filters</button></div>`;
+          document.getElementById('fpResetBtn').addEventListener('click', () => {
+            searchEl.value = ''; catEl.value = 'all'; availEl.value = 'all'; minEl.value = 50; render();
+          });
+          return;
+        }
+
+        if (view === 'table') {
+          mount.innerHTML = `<div class="sl-table-card sl-table-responsive-cards sl-view-enter"><div class="sl-table-wrap"><table class="sl-table">
+            <thead><tr><th>Partner</th><th>Category</th><th>Teaches</th><th>Wants</th><th>Availability</th><th class="num">Match</th><th class="num">Rating</th><th class="num">Sessions</th><th class="num">Action</th></tr></thead>
+            <tbody>${list.map(p => `<tr>
+              <td><div class="d-flex align-items-center gap-2">${SkillLoopApp.avatarHtml(p, 'sl-avatar-xs', '../..')}<div><div class="fw-semibold">${p.name}</div><div class="text-muted-custom" style="font-size:11px;">${p.timezone}</div></div></div></td>
+              <td><span class="sl-tag-chip">${p.category}</span></td>
+              <td>${p.teaches[0]}</td>
+              <td>${p.wants[0]}</td>
+              <td class="text-muted-custom">${p.availability}</td>
+              <td class="num"><span class="sl-badge sl-badge-success">${p.matchScore}%</span></td>
+              <td class="num">${p.rating}</td>
+              <td class="num">${p.sessionsDone}</td>
+              <td class="num"><button type="button" class="btn-sl btn-sl-primary btn-sl-sm btn-sl-sm-compact" onclick="openReqModal('${p.name}','${p.teaches[0]}')">Request</button></td>
+            </tr>`).join('')}</tbody>
+          </table></div><div class="sl-mobile-cards">${list.map(p => `<div class="sl-mobile-row-card">
+            <div class="d-flex justify-content-between mb-1"><strong>${p.name}</strong><span class="sl-badge sl-badge-success">${p.matchScore}%</span></div>
+            <div class="small text-muted-custom mb-2">Teaches ${p.teaches[0]} &middot; ${p.availability}</div>
+            <button type="button" class="btn-sl btn-sl-primary btn-sl-sm w-100" onclick="openReqModal('${p.name}','${p.teaches[0]}')">Request swap</button>
+          </div>`).join('')}</div></div>`;
+        } else {
+          mount.innerHTML = `<div class="row g-3 sl-view-enter">${list.map((p, i) => `
+            <div class="col-md-6 sl-stagger-item" style="--i:${i};">
+              <div class="sl-card sl-spotlight sl-card-lift p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-3 min-w-0">
+                      ${SkillLoopApp.avatarHtml(p, 'sl-avatar-lg', '../..')}
+                      <div class="min-w-0">
+                        <div class="fw-semibold small text-truncate">${p.name}</div>
+                        <div class="text-muted-custom text-truncate" style="font-size:12px;">${p.title} &middot; ${p.timezone}</div>
+                      </div>
                     </div>
+                    <span class="sl-badge sl-badge-success tabular-nums">${p.matchScore}% match</span>
                   </div>
-                  <span class="sl-badge sl-badge-success">${p.matchScore}% Match</span>
+                  <p class="small mb-3">${p.bio}</p>
+                  <div class="d-flex flex-wrap gap-1 mb-2">${p.teaches.map(t => `<span class="sl-tag-chip">${t}</span>`).join('')}</div>
+                  <div class="text-muted-custom mb-3" style="font-size:12px;">
+                    <i class="bi bi-clock me-1"></i>${p.availability} &nbsp;&middot;&nbsp;
+                    <i class="bi bi-star-fill text-warning-custom me-1"></i><span class="tabular-nums">${p.rating} (${p.reviews})</span>
+                  </div>
                 </div>
-                <p class="small mb-3">${p.bio}</p>
-                <div class="small mb-1"><strong>Teaches:</strong> ${p.teaches.join(', ')}</div>
-                <div class="small mb-3"><strong>Availability:</strong> ${p.availability}</div>
+                <div class="d-flex gap-2 pt-3 border-top border-muted-custom">
+                  <a href="partner-details.html" class="btn-sl btn-sl-outline btn-sl-sm flex-grow-1">View profile</a>
+                  <button type="button" class="btn-sl btn-sl-primary btn-sl-sm flex-grow-1" onclick="openReqModal('${p.name}','${p.teaches[0]}')">Request swap</button>
+                </div>
               </div>
-              <div class="d-flex gap-2 pt-3 border-top">
-                <a href="partner-details.html" class="btn-sl btn-sl-primary btn-sl-sm flex-grow-1">View Profile</a>
-                <button class="btn-sl btn-sl-outline btn-sl-sm" onclick="SkillLoopApp.showToast('Exchange request sent to ${p.name}!', 'success')">Request</button>
-              </div>
-            </div>
-          </div>
-        `).join('');
+            </div>`).join('')}</div>`;
+        }
       }
 
-      search.addEventListener('input', render);
-      avail.addEventListener('change', render);
+      document.querySelectorAll('[data-fp-view]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-fp-view]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        view = b.dataset.fpView;
+        render();
+      }));
+
+      [searchEl, catEl, availEl, minEl, sortEl].forEach(el => el.addEventListener('input', render));
+      document.getElementById('reqPartnerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        bootstrap.Modal.getInstance(document.getElementById('reqPartnerModal')).hide();
+        SkillLoopApp.showToast(`Exchange request sent to ${targetName}!`, 'success');
+      });
       render();
     });
   </script>
