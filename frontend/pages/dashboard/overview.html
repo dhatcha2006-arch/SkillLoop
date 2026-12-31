@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Overview — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Overview — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,96 +18,84 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content">
-        <!-- Welcome & Profile Completion -->
-        <div class="sl-card p-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <main class="app-content" id="main-content">
+        <!-- Workspace Greeting & Quick Actions (Answers: What needs my action? What's next? Progress?) -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pb-3 mb-4 border-bottom border-muted-custom">
           <div>
-            <h2 class="h4 fw-bold mb-1">Welcome back, Aarav</h2>
-            <p class="small text-muted-custom mb-0">You have 2 upcoming sessions and 1 pending exchange request.</p>
+            <h1 class="h4 fw-semibold mb-1">Good afternoon, Aarav</h1>
+            <p class="small text-muted-custom mb-0">2 incoming requests need a decision &middot; Next session starts today at 19:00 IST.</p>
           </div>
-          <div style="min-width: 240px;">
-            <div class="d-flex justify-content-between small fw-semibold mb-1">
-              <span>Profile completion</span>
-              <span>88%</span>
-            </div>
-            <div class="sl-progress mb-2"><div class="sl-progress-bar" style="width: 88%;"></div></div>
-            <a href="edit-profile.html" class="small fw-semibold">Complete your bio &rarr;</a>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="find-partners.html" class="btn-sl btn-sl-outline"><i class="bi bi-search"></i> Find partners</a>
+            <a href="requests.html" class="btn-sl btn-sl-primary"><i class="bi bi-kanban"></i> Open pipeline</a>
           </div>
         </div>
 
-        <!-- Summary Metrics -->
-        <div class="row g-3 mb-4">
-          <div class="col-6 col-lg-3">
-            <div class="sl-card p-3">
-              <div class="small text-muted-custom mb-1">Skills Offered</div>
-              <div class="h3 fw-bold tabular-nums mb-0">3</div>
-            </div>
+        <!-- Subtle Data State Switcher Banner (Honours Master System Rule E demo) -->
+        <div class="sl-banner sl-banner-info mb-4">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-info-circle-fill text-link-custom"></i>
+            <span>Profile is <strong>88% complete</strong> — adding your preferred weekend timezone unlocks higher match accuracy.</span>
           </div>
-          <div class="col-6 col-lg-3">
-            <div class="sl-card p-3">
-              <div class="small text-muted-custom mb-1">Skills Wanted</div>
-              <div class="h3 fw-bold tabular-nums mb-0">2</div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3">
-            <div class="sl-card p-3">
-              <div class="small text-muted-custom mb-1">Pending Requests</div>
-              <div class="h3 fw-bold tabular-nums mb-0">2</div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3">
-            <div class="sl-card p-3">
-              <div class="small text-muted-custom mb-1">Upcoming Sessions</div>
-              <div class="h3 fw-bold tabular-nums mb-0">2</div>
-            </div>
-          </div>
+          <a href="edit-profile.html" class="fw-semibold">Finish profile &rarr;</a>
         </div>
 
         <div class="row g-4">
-          <!-- Upcoming Sessions -->
-          <div class="col-lg-7">
-            <div class="sl-card p-4 h-100">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="h5 fw-bold mb-0">Upcoming Sessions</h3>
-                <a href="sessions.html" class="small fw-semibold">View all</a>
+          <!-- Left Primary Column: Action Queue + Active Tracks -->
+          <div class="col-lg-8 d-flex flex-column gap-4">
+            <!-- Needs Your Action (Incoming Requests) -->
+            <section class="sl-card overflow-hidden">
+              <div class="sl-card-header">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="sl-dot sl-dot-warning"></span>
+                  <h2 class="h6 fw-semibold mb-0">Needs your response</h2>
+                  <span class="sl-tab-count" id="pendingActionCount">2</span>
+                </div>
+                <a href="requests.html" class="small">View Kanban pipeline &rarr;</a>
               </div>
-              <div class="d-flex flex-column gap-3" id="overviewSessions"></div>
-            </div>
+              <div class="sl-divider-y" id="pendingQueueMount"></div>
+            </section>
+
+            <!-- Active Learning Tracks Progress (Links to USR-04) -->
+            <section class="sl-card overflow-hidden">
+              <div class="sl-card-header">
+                <h2 class="h6 fw-semibold mb-0">Active learning tracks</h2>
+                <a href="progress.html" class="small">Open course outline &rarr;</a>
+              </div>
+              <div class="sl-divider-y" id="tracksOverviewMount"></div>
+            </section>
+
+            <!-- Compatible Partners Preview -->
+            <section class="sl-card overflow-hidden">
+              <div class="sl-card-header">
+                <h2 class="h6 fw-semibold mb-0">Top compatible partners</h2>
+                <a href="find-partners.html" class="small">Browse all &rarr;</a>
+              </div>
+              <div class="p-3">
+                <div class="row g-2" id="topMatchesMount"></div>
+              </div>
+            </section>
           </div>
 
-          <!-- Recent Activity Timeline -->
-          <div class="col-lg-5">
-            <div class="sl-card p-4 h-100">
-              <h3 class="h5 fw-bold mb-4">Recent Activity</h3>
-              <div class="sl-timeline">
-                <div class="sl-timeline-item">
-                  <span class="sl-timeline-dot"></span>
-                  <div class="small fw-semibold">Maya Lin sent an exchange request</div>
-                  <div class="small text-muted-custom">Python &amp; Flask for Figma &middot; 2h ago</div>
-                </div>
-                <div class="sl-timeline-item">
-                  <span class="sl-timeline-dot"></span>
-                  <div class="small fw-semibold">Completed SQL Joins session</div>
-                  <div class="small text-muted-custom">With Lucas Vance &middot; Dec 24</div>
-                </div>
-                <div class="sl-timeline-item">
-                  <span class="sl-timeline-dot"></span>
-                  <div class="small fw-semibold">Earned "Consistent Mentor" badge</div>
-                  <div class="small text-muted-custom">+150 reputation points &middot; 2d ago</div>
-                </div>
+          <!-- Right Rail: Today's Schedule + Recent Feed (USR-08) -->
+          <div class="col-lg-4 d-flex flex-column gap-4">
+            <section class="sl-card overflow-hidden">
+              <div class="sl-card-header">
+                <h2 class="h6 fw-semibold mb-0">Upcoming sessions</h2>
+                <a href="sessions.html" class="small">Calendar &rarr;</a>
               </div>
-            </div>
-          </div>
+              <div class="sl-divider-y" id="upcomingSessionsMount"></div>
+            </section>
 
-          <!-- Matching Partners -->
-          <div class="col-12">
-            <div class="sl-card p-4">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="h5 fw-bold mb-0">Top Matching Partners</h3>
-                <a href="find-partners.html" class="small fw-semibold">Explore all matches</a>
+            <section class="sl-card overflow-hidden">
+              <div class="sl-card-header">
+                <h2 class="h6 fw-semibold mb-0">Activity feed</h2>
+                <a href="notifications.html" class="small">Inbox &rarr;</a>
               </div>
-              <div class="row g-3" id="overviewMatches"></div>
-            </div>
+              <div class="p-3">
+                <div class="sl-timeline" id="overviewActivityMount"></div>
+              </div>
+            </section>
           </div>
         </div>
       </main>
@@ -119,33 +108,100 @@
   <script src="../../assets/js/core/components.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      SkillLoopComponents.renderUserDashboardShell('overview', 'Dashboard Overview');
-      const sesEl = document.getElementById('overviewSessions');
-      sesEl.innerHTML = SkillLoopData.sessions.filter(s => s.status === 'Upcoming').map(s => `
-        <div class="p-3 rounded-3 border d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <div>
-            <div class="fw-bold small">${s.title}</div>
-            <div class="small text-muted-custom">${s.partner} &middot; ${s.date} (${s.duration})</div>
-          </div>
-          <span class="sl-badge sl-badge-primary">${s.type}</span>
-        </div>
-      `).join('');
+      SkillLoopComponents.renderUserDashboardShell('overview', 'Overview');
 
-      const matchEl = document.getElementById('overviewMatches');
-      matchEl.innerHTML = SkillLoopData.partners.slice(0, 3).map(p => `
-        <div class="col-md-4">
-          <div class="p-3 rounded-3 border h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold">${p.name}</span>
-                <span class="sl-badge sl-badge-success">${p.matchScore}%</span>
+      const pending = SkillLoopData.requests.filter(r => r.stage === 'pending' && r.direction === 'received');
+      function renderQueue() {
+        document.getElementById('pendingActionCount').textContent = pending.length;
+        const el = document.getElementById('pendingQueueMount');
+        if (!pending.length) {
+          el.innerHTML = `<div class="p-4 text-center small text-muted-custom"><i class="bi bi-check2-circle text-success-custom me-1"></i>Inbox clear — no incoming requests waiting.</div>`;
+          return;
+        }
+        el.innerHTML = pending.map((r, i) => `
+          <div class="p-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+            <div class="d-flex align-items-start gap-3 min-w-0">
+              <span class="sl-avatar sl-avatar-tint-${r.tint}">${r.initials}</span>
+              <div class="min-w-0">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  <strong class="small">${r.partner}</strong>
+                  <span class="sl-tag-chip">${r.id}</span>
+                  <span class="text-muted-custom" style="font-size:11px;">${r.date}</span>
+                </div>
+                <div class="small mb-1">${r.offer} <span class="text-muted-custom">↔</span> ${r.want}</div>
+                <div class="text-muted-custom text-truncate" style="font-size:12px;max-width:44ch;">"${r.note}"</div>
               </div>
-              <div class="small text-muted-custom mb-2">Teaches: ${p.teaches[0]}</div>
             </div>
-            <a href="partner-details.html" class="btn-sl btn-sl-outline btn-sl-sm w-100">View Partner</a>
+            <div class="d-flex gap-2 flex-shrink-0">
+              <button type="button" class="btn-sl btn-sl-primary btn-sl-sm" onclick="handleQuickDecision(${i}, 'Accepted')">Accept</button>
+              <button type="button" class="btn-sl btn-sl-outline btn-sl-sm" onclick="handleQuickDecision(${i}, 'Declined')">Decline</button>
+            </div>
+          </div>`).join('');
+      }
+
+      window.handleQuickDecision = (idx, decision) => {
+        const item = pending.splice(idx, 1)[0];
+        renderQueue();
+        SkillLoopApp.showToast(`${item.partner}'s request marked ${decision}.`, decision === 'Accepted' ? 'success' : 'info', () => {
+          pending.splice(idx, 0, item);
+          renderQueue();
+        });
+      };
+
+      document.getElementById('tracksOverviewMount').innerHTML = SkillLoopData.learningTracks.map(t => {
+        const currentMod = t.modules.find(m => m.status === 'current') || t.modules[0];
+        return `
+          <div class="p-3">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+              <a href="progress.html?track=${t.id}" class="fw-semibold small">${t.title}</a>
+              <span class="small fw-semibold tabular-nums">${t.progress}%</span>
+            </div>
+            <div class="sl-progress mb-2"><div class="sl-progress-bar" style="width:${t.progress}%;"></div></div>
+            <div class="d-flex justify-content-between flex-wrap gap-2 text-muted-custom" style="font-size:12px;">
+              <span>Next: ${currentMod.title}</span>
+              <span>Mentor: ${t.partner}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('topMatchesMount').innerHTML = SkillLoopData.partners.slice(0, 3).map(p => `
+        <div class="col-md-4">
+          <div class="sl-card-muted p-3 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                  <span class="sl-avatar sl-avatar-xs sl-avatar-tint-${p.tint}">${p.initials}</span>
+                  <strong class="small text-truncate">${p.name}</strong>
+                </div>
+                <span class="sl-badge sl-badge-success tabular-nums">${p.matchScore}%</span>
+              </div>
+              <div class="text-muted-custom mb-2" style="font-size:11px;">Teaches ${p.teaches[0]}</div>
+            </div>
+            <a href="partner-details.html" class="btn-sl btn-sl-outline btn-sl-sm w-100">View profile</a>
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
+
+      document.getElementById('upcomingSessionsMount').innerHTML = SkillLoopData.sessions
+        .filter(s => s.status === 'Upcoming')
+        .map(s => `
+          <div class="p-3">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+              <strong class="small text-truncate">${s.title}</strong>
+              <span class="sl-badge ${s.type === 'Teaching' ? 'sl-badge-success' : 'sl-badge-info'}">${s.type}</span>
+            </div>
+            <div class="text-muted-custom tabular-nums" style="font-size:12px;">
+              Dec ${s.day} &middot; ${s.time} (${s.duration}) &middot; ${s.partner}
+            </div>
+          </div>`).join('');
+
+      document.getElementById('overviewActivityMount').innerHTML = SkillLoopData.notifications.slice(0, 4).map(n => `
+        <div class="sl-timeline-item">
+          <span class="sl-timeline-dot ${n.type === 'achievement' ? 'is-success' : n.type === 'request' ? 'is-warning' : ''}"></span>
+          <div class="small fw-medium" style="line-height:1.35;">${n.title}</div>
+          <div class="text-muted-custom" style="font-size:11px;">${n.time}</div>
+        </div>`).join('');
+
+      renderQueue();
     });
   </script>
 </body>
