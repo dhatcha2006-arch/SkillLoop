@@ -4,78 +4,157 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Community — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/public.css">
+  <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
   <div id="pub-navbar-mount"></div>
 
-  <main class="pub-section">
+  <main id="main-content" class="pub-section pt-5">
     <div class="container-custom">
-      <div class="mb-5">
-        <span class="pub-eyebrow">Community Hub</span>
-        <h1 class="h2 fw-bold mb-2">Learning groups &amp; featured discussions</h1>
-        <p class="mb-0">Connect with cohorts, join weekly study circles, and share exchange wins.</p>
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="pub-eyebrow">community / feed</span>
+          <h1 class="h2 fw-bold mb-1">Learning groups &amp; discussions</h1>
+          <p class="small mb-0">Calm, chronological discussion feed modeled on USR-08 (Gameplan) with unread markers.</p>
+        </div>
+        <button type="button" class="btn-sl btn-sl-primary" data-bs-toggle="modal" data-bs-target="#newPostModal">
+          <i class="bi bi-plus-lg"></i> New discussion
+        </button>
       </div>
 
-      <h2 class="h4 fw-bold mb-3">Active Learning Groups</h2>
-      <div class="row g-4 mb-5">
-        <div class="col-md-4">
-          <div class="sl-card p-4 h-100">
-            <span class="sl-badge sl-badge-primary mb-2">1,240 members</span>
-            <h3 class="h5 fw-bold">Designers Learning Code</h3>
-            <p class="small mb-3">Weekly HTML/CSS/JS pair-programming sessions for UI/UX designers.</p>
-            <button class="btn-sl btn-sl-outline btn-sl-sm" onclick="SkillLoopApp.showToast('Joined Designers Learning Code!', 'success')">Join Group</button>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="sl-card p-4 h-100">
-            <span class="sl-badge sl-badge-accent mb-2">890 members</span>
-            <h3 class="h5 fw-bold">Python &amp; Data Peers</h3>
-            <p class="small mb-3">Hands-on Flask, SQL, and data storytelling exchanges.</p>
-            <button class="btn-sl btn-sl-outline btn-sl-sm" onclick="SkillLoopApp.showToast('Joined Python & Data Peers!', 'success')">Join Group</button>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="sl-card p-4 h-100">
-            <span class="sl-badge sl-badge-success mb-2">610 members</span>
-            <h3 class="h5 fw-bold">Bilingual Coffee Chats</h3>
-            <p class="small mb-3">30-minute language swaps in Spanish, Japanese, French, and English.</p>
-            <button class="btn-sl btn-sl-outline btn-sl-sm" onclick="SkillLoopApp.showToast('Joined Bilingual Coffee Chats!', 'success')">Join Group</button>
-          </div>
-        </div>
-      </div>
+      <!-- USR-08 Gameplan Layout: Left group rail + Feed rows -->
+      <div class="feed-layout">
+        <aside class="sl-card-muted p-2">
+          <div class="px-2 py-1 small fw-semibold text-muted-custom text-uppercase" style="font-size:11px;">Groups</div>
+          <div id="groupRail" class="d-flex flex-column gap-1"></div>
+        </aside>
 
-      <h2 class="h4 fw-bold mb-3">Featured Discussions</h2>
-      <div class="sl-card divide-y">
-        <div class="p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <div>
-            <div class="fw-bold">How do you structure a 60-minute skill swap?</div>
-            <div class="small text-muted-custom">Started by Maya Lin &middot; 24 replies</div>
+        <section class="sl-card overflow-hidden">
+          <div class="sl-card-header">
+            <span class="small fw-semibold" id="feedHeading">All Discussions</span>
+            <button type="button" class="btn-sl btn-sl-ghost btn-sl-sm btn-sl-sm-compact" id="markReadBtn">Mark all read</button>
           </div>
-          <span class="sl-badge sl-badge-neutral">Best Practices</span>
-        </div>
-        <div class="p-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <div>
-            <div class="fw-bold">Looking for a SQL mentor in exchange for Figma portfolio review</div>
-            <div class="small text-muted-custom">Started by Aarav Mehta &middot; 9 replies</div>
-          </div>
-          <span class="sl-badge sl-badge-primary">Matchmaking</span>
-        </div>
+          <div id="discussionFeed"></div>
+        </section>
       </div>
     </div>
   </main>
 
+  <div class="modal fade" id="newPostModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="newPostForm">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">Start a discussion</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body d-flex flex-column gap-3">
+          <div>
+            <label class="sl-label" for="postTitle">Title</label>
+            <input type="text" id="postTitle" class="sl-input" required placeholder="e.g. Looking for a SQL indexing study buddy">
+          </div>
+          <div>
+            <label class="sl-label" for="postGroup">Learning Group</label>
+            <select id="postGroup" class="sl-select">
+              <option value="design-code">Designers Learning Code</option>
+              <option value="python-data">Python &amp; Data Peers</option>
+              <option value="languages">Bilingual Coffee Chats</option>
+              <option value="meta">Exchange Best Practices</option>
+            </select>
+          </div>
+          <div>
+            <label class="sl-label" for="postBody">Summary</label>
+            <textarea id="postBody" class="sl-textarea" rows="3" required placeholder="Share context, timezone, or question..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-sl btn-sl-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn-sl btn-sl-primary">Publish post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="pub-footer-mount"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => SkillLoopComponents.renderPublicLayout('community'));</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SkillLoopComponents.renderPublicLayout('community');
+      const posts = [...SkillLoopData.discussions];
+      let activeGroup = 'all';
+
+      function renderRail() {
+        document.getElementById('groupRail').innerHTML = SkillLoopData.communityGroups.map(g => {
+          const cnt = g.id === 'all' ? posts.length : posts.filter(p => p.group === g.id).length;
+          return `<button type="button" class="app-nav-link border-0 w-100 text-start ${activeGroup === g.id ? 'active' : ''}" data-grp="${g.id}" style="background:${activeGroup === g.id ? 'var(--surface-sunken)' : 'transparent'};">
+            <span class="app-nav-link-inner"><i class="bi ${g.icon}"></i><span>${g.name}</span></span>
+            <span class="sl-tab-count">${cnt}</span>
+          </button>`;
+        }).join('');
+        document.querySelectorAll('#groupRail [data-grp]').forEach(b => b.addEventListener('click', () => {
+          activeGroup = b.dataset.grp;
+          document.getElementById('feedHeading').textContent = SkillLoopData.communityGroups.find(x => x.id === activeGroup).name;
+          renderRail();
+          renderFeed();
+        }));
+      }
+
+      function renderFeed() {
+        const list = posts.filter(p => activeGroup === 'all' || p.group === activeGroup);
+        document.getElementById('discussionFeed').innerHTML = list.map(p => `
+          <article class="feed-row ${p.unread ? 'is-unread' : ''}">
+            <div class="d-flex align-items-start gap-2 min-w-0">
+              <span style="width:8px;flex-shrink:0;">${p.unread ? '<span class="feed-unread-dot d-block"></span>' : ''}</span>
+              <span class="sl-avatar sl-avatar-sm sl-avatar-tint-1">${p.initials}</span>
+              <div class="min-w-0">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  ${p.pinned ? '<i class="bi bi-pin-angle-fill text-warning-custom small" title="Pinned"></i>' : ''}
+                  <strong class="small">${SkillLoopApp.escapeHtml(p.title)}</strong>
+                  ${p.tags.map(t => `<span class="sl-tag-chip">${t}</span>`).join('')}
+                </div>
+                <p class="small text-muted-custom mb-1">${SkillLoopApp.escapeHtml(p.excerpt)}</p>
+                <div class="text-muted-custom" style="font-size:11px;">${p.author} &middot; ${p.time}</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-1 text-muted-custom small tabular-nums flex-shrink-0">
+              <i class="bi bi-chat"></i> ${p.replies}
+            </div>
+          </article>`).join('');
+      }
+
+      document.getElementById('markReadBtn').addEventListener('click', () => {
+        posts.forEach(p => p.unread = false);
+        renderFeed();
+        SkillLoopApp.showToast('All discussions marked as read.', 'success');
+      });
+
+      document.getElementById('newPostForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('postTitle').value.trim();
+        const group = document.getElementById('postGroup').value;
+        const excerpt = document.getElementById('postBody').value.trim();
+        if (!title || !excerpt) return;
+        posts.unshift({ id: 'd_' + Date.now(), group, pinned: false, unread: true, title, author: 'Aarav Mehta', initials: 'AM', time: 'Just now', replies: 0, tags: ['new'], excerpt });
+        bootstrap.Modal.getInstance(document.getElementById('newPostModal')).hide();
+        e.target.reset();
+        renderRail();
+        renderFeed();
+        SkillLoopApp.showToast('Discussion published (Demo Mode).', 'success');
+      });
+
+      renderRail();
+      renderFeed();
+    });
+  </script>
 </body>
 </html>
