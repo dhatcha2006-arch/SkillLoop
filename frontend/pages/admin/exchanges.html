@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exchange Monitor — SkillLoop Admin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Exchanges — SkillLoop Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
   <link rel="stylesheet" href="../../assets/css/admin.css">
 </head>
@@ -18,34 +19,81 @@
     <div id="admin-shell-mount"></div>
     <div class="app-main">
       <div id="admin-topbar-mount"></div>
-      <main class="app-content">
-        <div class="sl-table-wrap">
-          <table class="sl-table">
-            <thead>
-              <tr><th>Request ID</th><th>Partner</th><th>Skill Swap</th><th>Status</th><th>Date</th></tr>
-            </thead>
-            <tbody id="adminExchangesBody"></tbody>
-          </table>
+      <main class="app-content" id="main-content">
+        <div class="mb-3">
+          <h1 class="h5 fw-semibold mb-0">Exchange Management</h1>
+          <p class="small text-muted-custom mb-0">Monitor every skill swap request, session count, and status across the platform.</p>
         </div>
+        <div id="exchangesTableMount"></div>
       </main>
     </div>
   </div>
+
+  <!-- ADM-10 Detail Drawer -->
+  <aside class="sl-drawer" id="exDrawer" aria-hidden="true" aria-label="Exchange details">
+    <div class="sl-drawer-header">
+      <div class="d-flex align-items-center gap-2"><span class="sl-tag-chip" id="exId">REQ-401</span><h2 class="h6 fw-semibold mb-0">Exchange detail</h2></div>
+      <button type="button" class="btn-sl btn-sl-ghost btn-sl-icon" onclick="SkillLoopApp.closeAllDrawers()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="sl-drawer-body" id="exBody"></div>
+    <div class="sl-drawer-footer"><button type="button" class="btn-sl btn-sl-outline" onclick="SkillLoopApp.closeAllDrawers()">Close</button></div>
+  </aside>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
+  <script src="../../assets/js/core/table.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      SkillLoopComponents.renderAdminShell('exchanges', 'Exchange Management');
-      document.getElementById('adminExchangesBody').innerHTML = SkillLoopData.requests.map(r => `
-        <tr>
-          <td class="font-mono small">${r.id}</td>
-          <td class="fw-bold">${r.partner}</td>
-          <td>${r.offer} &harr; ${r.want}</td>
-          <td><span class="sl-badge ${r.status === 'Accepted' ? 'sl-badge-success' : r.status === 'Rejected' ? 'sl-badge-danger' : 'sl-badge-warning'}">${r.status}</span></td>
-          <td class="small text-muted-custom">${r.date}</td>
-        </tr>
-      `).join('');
+      SkillLoopComponents.renderAdminShell('exchanges', 'Exchanges');
+      const cls = (s) => (s === 'Accepted' || s === 'Active' || s === 'Completed') ? 'sl-badge-success' : s === 'Declined' ? 'sl-badge-danger' : 'sl-badge-warning';
+
+      const tbl = SkillLoopTable.create({
+        mountId: 'exchangesTableMount',
+        rows: SkillLoopData.requests,
+        pageSize: 10,
+        csvName: 'skillloop-exchanges.csv',
+        searchPlaceholder: 'Search partner, skill, or ID...',
+        filters: [
+          { label: 'All', value: 'all' },
+          { label: 'Pending', value: 'Pending' },
+          { label: 'Accepted', value: 'Accepted' },
+          { label: 'Active', value: 'Active' },
+          { label: 'Completed', value: 'Completed' },
+          { label: 'Declined', value: 'Declined' }
+        ],
+        filterFn: (r, f) => r.status === f,
+        searchFn: (r, q) => r.partner.toLowerCase().includes(q) || r.offer.toLowerCase().includes(q) || r.want.toLowerCase().includes(q) || r.id.toLowerCase().includes(q),
+        columns: [
+          { key: 'id', label: 'ID', sortable: true, render: (r) => `<span class="font-mono">${r.id}</span>` },
+          { key: 'partner', label: 'Partner', sortable: true, render: (r) => `<strong>${r.partner}</strong>` },
+          { key: 'offer', label: 'Skill Swap', render: (r) => `${r.offer} <span class="text-muted-custom">↔</span> ${r.want}` },
+          { key: 'direction', label: 'Direction', render: (r) => `<span class="sl-tag-chip">${r.direction}</span>` },
+          { key: 'sessions', label: 'Sessions', numeric: true, sortable: true },
+          { key: 'status', label: 'Status', sortable: true, render: (r) => `<span class="sl-badge ${cls(r.status)}">${r.status}</span>` },
+          { key: 'date', label: 'Updated' }
+        ],
+        renderActions: (r) => `<button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" onclick="inspectEx('${r.id}')">Inspect</button>`,
+        renderMobileCard: (r) => `<div class="d-flex justify-content-between mb-1"><strong class="font-mono small">${r.id} &middot; ${r.partner}</strong><span class="sl-badge ${cls(r.status)}">${r.status}</span></div><div class="text-muted-custom small mb-2">${r.offer} ↔ ${r.want}</div><button type="button" class="btn-sl btn-sl-outline btn-sl-sm w-100" onclick="inspectEx('${r.id}')">Inspect</button>`
+      });
+
+      window.inspectEx = (id) => {
+        const r = tbl.getRows().find(x => x.id === id);
+        if (!r) return;
+        document.getElementById('exId').textContent = r.id;
+        document.getElementById('exBody').innerHTML = `
+          <div class="mb-3"><span class="sl-badge ${cls(r.status)}">${r.status}</span> <span class="sl-tag-chip ms-1">${r.direction}</span></div>
+          <div class="sl-card-muted p-3 small mb-3">
+            <div><strong>Partner:</strong> ${r.partner}</div>
+            <div><strong>Swap:</strong> ${r.offer} ↔ ${r.want}</div>
+            <div class="tabular-nums"><strong>Sessions logged:</strong> ${r.sessions}</div>
+            <div><strong>Last updated:</strong> ${r.date}</div>
+          </div>
+          <div class="small fw-semibold mb-1">Exchange note</div>
+          <p class="small mb-0">${r.note}</p>`;
+        SkillLoopApp.openDrawer('exDrawer');
+      };
     });
   </script>
 </body>
