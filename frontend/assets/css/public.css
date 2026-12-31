@@ -1,139 +1,308 @@
 /* ==========================================================================
-   Public Website Layout (Navbar, Hero, Sections, Footer)
+   SkillLoop Public Website Layout (WEB-01 Spree + WEB-02 Bento + USR-06/08)
+   Uses COL-01 semantic tokens only.
    ========================================================================== */
 
 .pub-navbar {
   position: sticky;
   top: 0;
   z-index: 1030;
-  background-color: rgba(250, 249, 246, 0.92);
+  background-color: var(--nav-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
-  height: 72px;
+  height: 60px;
   display: flex;
   align-items: center;
+  transition: box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+.pub-navbar.is-scrolled {
+  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--border-strong);
 }
 
 .pub-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.25rem;
-  font-weight: 800;
+  gap: 8px;
+  font-size: 1.0625rem;
+  font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .pub-brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-md);
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--text);
+  color: var(--bg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.125rem;
+  font-size: 0.95rem;
 }
 
 .pub-nav-links {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-4);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .pub-nav-link {
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-secondary);
-  padding: 6px 0;
-  position: relative;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  transition: color var(--dur-hover), background-color var(--dur-hover);
 }
 
-.pub-nav-link:hover,
+.pub-nav-link:hover {
+  color: var(--text);
+  background-color: var(--surface);
+}
+
 .pub-nav-link.active {
   color: var(--text);
+  font-weight: 600;
 }
 
-.pub-nav-link.active::after {
+/* Split Hero (WEB-01 clarity + architectural dot-grid + 3D-14 Skill Network) */
+.pub-hero {
+  position: relative;
+  padding: var(--space-12) 0 var(--space-12);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.pub-hero::before {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  background: var(--primary);
-  border-radius: 2px;
+  inset: 0;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 62% 40%, black 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 62% 40%, black 25%, transparent 80%);
+  pointer-events: none;
+  opacity: 0.9;
 }
 
-/* Hero Section */
-.pub-hero {
-  padding: var(--space-16) 0 var(--space-12);
-  border-bottom: 1px solid var(--border);
+.pub-hero > .container-custom {
+  position: relative;
+  z-index: 1;
+}
+
+/* Portrait Strip Stack (Airbnb-style human trust proof) */
+.hero-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+}
+.hero-avatar-stack .sl-avatar {
+  margin-left: -9px;
+  border: 2px solid var(--bg);
+  transition: transform 180ms var(--ease-out);
+}
+.hero-avatar-stack .sl-avatar:first-child { margin-left: 0; }
+.hero-avatar-stack:hover .sl-avatar {
+  transform: translateY(-2px);
+}
+
+/* Animated mini-Kanban preview tile inside Bento 1 */
+.bento-kanban-chip {
+  transition: transform 360ms var(--ease-out), border-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+.bento-kanban-chip.is-moving {
+  border-color: var(--link);
+  box-shadow: var(--shadow-sm);
+  transform: scale(1.03);
 }
 
 @media (min-width: 992px) {
   .pub-hero {
-    padding: var(--space-24) 0 var(--space-16);
+    padding: var(--space-16) 0 var(--space-16);
   }
 }
 
 .pub-hero-title {
-  font-size: clamp(2.125rem, 4.5vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.12;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   margin-bottom: var(--space-4);
 }
 
 .pub-hero-subtitle {
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.55;
   color: var(--text-secondary);
-  max-width: 540px;
-  margin-bottom: var(--space-8);
+  max-width: 52ch;
+  margin-bottom: var(--space-6);
 }
 
+/* 3D-14 Interactive Skill Network Container */
+.sl-network-frame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sl-network-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.sl-network-canvas-wrap {
+  position: relative;
+  height: 310px;
+  background: var(--bg);
+}
+
+@media (max-width: 575px) {
+  .sl-network-canvas-wrap {
+    height: 250px;
+  }
+}
+
+#skillNetworkCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sl-network-caption {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-muted);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* WEB-02 Asymmetric Bento Grid (2 large on top, 3 compact below) */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .bento-span-3 { grid-column: span 3; }
+  .bento-span-2 { grid-column: span 2; }
+  .bento-span-4 { grid-column: span 4; }
+}
+
+.bento-tile {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color var(--dur-hover) var(--ease-out);
+}
+
+.bento-tile:hover {
+  border-color: var(--border-strong);
+}
+
+.bento-tile-muted {
+  background: var(--surface);
+}
+
+/* Sections */
 .pub-section {
   padding: var(--space-16) 0;
 }
 
 .pub-section-muted {
-  background-color: var(--surface-sunken);
+  background-color: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
-.pub-section-header {
-  max-width: 620px;
-  margin-bottom: var(--space-12);
-}
-
 .pub-eyebrow {
   display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--link);
   margin-bottom: var(--space-2);
+}
+
+/* USR-06 Search-led Portal Header (Explore Skills) */
+.portal-search-hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-12) 0;
+  text-align: center;
+}
+
+.portal-search-box {
+  max-width: 620px;
+  margin-inline: auto;
+  position: relative;
+}
+
+.portal-search-box .sl-input {
+  min-height: 46px;
+  padding-left: 42px;
+  padding-right: 76px;
+  font-size: var(--text-base);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.portal-search-box .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.portal-search-box .search-kbd {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 /* Footer */
 .pub-footer {
   background-color: var(--surface);
   border-top: 1px solid var(--border);
-  padding: var(--space-16) 0 var(--space-8);
+  padding: var(--space-12) 0 var(--space-8);
 }
 
 .pub-footer-title {
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--text);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .pub-footer-links {
@@ -142,14 +311,14 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .pub-footer-links a {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
 }
 
 .pub-footer-links a:hover {
-  color: var(--text);
+  color: var(--link);
 }
