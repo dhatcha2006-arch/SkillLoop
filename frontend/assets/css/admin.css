@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Admin Dashboard Shell (Distinct Slate/Charcoal Management Layout)
+   ========================================================================== */
+
+.admin-shell .app-sidebar {
+  background-color: #0F172A;
+  border-right-color: #1E293B;
+  color: #E2E8F0;
+}
+
+.admin-shell .app-sidebar-header {
+  border-bottom-color: #1E293B;
+}
+
+.admin-shell .app-nav-group {
+  color: #64748B;
+}
+
+.admin-shell .app-nav-link {
+  color: #CBD5E1;
+}
+
+.admin-shell .app-nav-link:hover {
+  background-color: #1E293B;
+  color: #FFFFFF;
+}
+
+.admin-shell .app-nav-link.active {
+  background-color: #2563EB;
+  color: #FFFFFF;
+}
+
+.admin-shell .pub-brand {
+  color: #FFFFFF;
+}
+
+.admin-shell .pub-brand-mark {
+  background-color: #2563EB;
+}
+
+/* Simple CSS Bar Chart for Admin Analytics */
+.sl-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 180px;
+  padding-top: 20px;
+}
+
+.sl-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.sl-bar-fill {
+  width: 100%;
+  max-width: 36px;
+  background: var(--primary);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.6s var(--ease-out);
+}
+
+.sl-bar-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
