@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Overview — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Ops Home — SkillLoop Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
   <link rel="stylesheet" href="../../assets/css/admin.css">
 </head>
@@ -18,44 +19,146 @@
     <div id="admin-shell-mount"></div>
     <div class="app-main">
       <div id="admin-topbar-mount"></div>
-      <main class="app-content">
-        <div class="row g-3 mb-4">
-          <div class="col-6 col-lg-3"><div class="sl-card p-3"><div class="small text-muted-custom">Total Users</div><div class="h3 fw-bold tabular-nums mb-0">18,420</div></div></div>
-          <div class="col-6 col-lg-3"><div class="sl-card p-3"><div class="small text-muted-custom">Active Users (30d)</div><div class="h3 fw-bold tabular-nums mb-0">6,840</div></div></div>
-          <div class="col-6 col-lg-3"><div class="sl-card p-3"><div class="small text-muted-custom">Total Skills</div><div class="h3 fw-bold tabular-nums mb-0">428</div></div></div>
-          <div class="col-6 col-lg-3"><div class="sl-card p-3"><div class="small text-muted-custom">Successful Exchanges</div><div class="h3 fw-bold tabular-nums mb-0">12,410</div></div></div>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-lg-8">
-            <div class="sl-card p-4 h-100">
-              <h2 class="h5 fw-bold mb-3">Weekly Exchange Activity</h2>
-              <div class="sl-bar-chart">
-                <div class="sl-bar-col"><div class="sl-bar-fill" style="height: 55%;"></div><span class="sl-bar-label">Mon</span></div>
-                <div class="sl-bar-col"><div class="sl-bar-fill" style="height: 70%;"></div><span class="sl-bar-label">Tue</span></div>
-                <div class="sl-bar-col"><div class="sl-bar-fill" style="height: 85%;"></div><span class="sl-bar-label">Wed</span></div>
-                <div class="sl-bar-col"><div class="sl-bar-fill" style="height: 65%;"></div><span class="sl-bar-label">Thu</span></div>
-                <div class="sl-bar-col"><div class="sl-bar-fill" style="height: 92%;"></div><span class="sl-bar-label">Fri</span></div>
-                <div class="sl-bar-col"><div class="sl-bar-fill" style="height: 78%;"></div><span class="sl-bar-label">Sat</span></div>
-                <div class="sl-bar-col"><div class="sl-bar-fill" style="height: 60%;"></div><span class="sl-bar-label">Sun</span></div>
-              </div>
+      <main class="app-content" id="main-content">
+        <!-- 1. ADM-01 OpenObserve: Active Incidents FIRST (exceptions lead!) -->
+        <section class="sl-card overflow-hidden mb-3">
+          <div class="sl-card-header">
+            <div class="d-flex align-items-center gap-2">
+              <strong class="small">Active Incidents</strong>
+              <span class="sl-badge sl-badge-danger tabular-nums" id="openIncCount">2 open</span>
             </div>
+            <a href="reports.html" class="small">View all incidents &rarr;</a>
           </div>
-          <div class="col-lg-4">
-            <div class="sl-card p-4 h-100">
-              <h2 class="h5 fw-bold mb-3">Moderation Queue</h2>
-              <p class="small text-muted-custom mb-3">1 open user report requires review.</p>
-              <a href="reports.html" class="btn-sl btn-sl-primary btn-sl-sm w-100 mb-2">Review Reports</a>
-              <a href="users.html" class="btn-sl btn-sl-outline btn-sl-sm w-100">Manage Users</a>
+          <div id="opsIncidentsMount"></div>
+        </section>
+
+        <!-- 2. ADM-01 OpenObserve: Horizontal Service Health Tiles -->
+        <section class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex align-items-center gap-2">
+              <strong class="small">Services</strong>
+              <span class="sl-tab-count">6</span>
             </div>
+            <span class="text-muted-custom" style="font-size:11px;">Mock telemetry snapshot</span>
+          </div>
+          <div class="ops-service-grid" id="opsServicesMount"></div>
+        </section>
+
+        <div class="row g-3">
+          <!-- 3. ADM-04 Apache Airflow: Exchange Run-State Distribution Bar + ADM-06 Uptime Strips -->
+          <div class="col-lg-7 d-flex flex-column gap-3">
+            <section class="sl-card p-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong class="small">Exchange state distribution</strong>
+                <span class="text-muted-custom tabular-nums" style="font-size:11px;">12,410 total swaps (demo)</span>
+              </div>
+              <div class="sl-stacked-bar mb-3" role="img" aria-label="Completed 72%, Active 14%, Pending 9%, Disputed 5%">
+                <div class="sl-stacked-seg-success" style="width:72%;"></div>
+                <div class="sl-stacked-seg-info" style="width:14%;"></div>
+                <div class="sl-stacked-seg-warning" style="width:9%;"></div>
+                <div class="sl-stacked-seg-danger" style="width:5%;"></div>
+              </div>
+              <div class="row g-2 small tabular-nums">
+                <div class="col-6 col-sm-3"><span class="sl-dot sl-dot-success me-1"></span>Completed <strong>72%</strong></div>
+                <div class="col-6 col-sm-3"><span class="sl-dot sl-dot-info me-1"></span>Active <strong>14%</strong></div>
+                <div class="col-6 col-sm-3"><span class="sl-dot sl-dot-warning me-1"></span>Pending <strong>9%</strong></div>
+                <div class="col-6 col-sm-3"><span class="sl-dot sl-dot-danger me-1"></span>Disputed <strong>5%</strong></div>
+              </div>
+            </section>
+
+            <!-- ADM-06 Sentry: Availability timeline bars -->
+            <section class="sl-card overflow-hidden">
+              <div class="sl-card-header">
+                <strong class="small">Core platform uptime (last 30 windows)</strong>
+                <a href="analytics.html" class="small">Open analytics &rarr;</a>
+              </div>
+              <div class="p-3 d-flex flex-column gap-3">
+                <div>
+                  <div class="d-flex justify-content-between small mb-1"><span>Matching API</span><span class="tabular-nums text-success-custom">99.8%</span></div>
+                  <div class="uptime-strip" id="uptime1"></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1"><span>Session Scheduler</span><span class="tabular-nums text-warning-custom">96.4%</span></div>
+                  <div class="uptime-strip" id="uptime2"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- 4. ADM-01 / ADM-04: Recent Admin Audit Events -->
+          <div class="col-lg-5">
+            <section class="sl-card overflow-hidden h-100">
+              <div class="sl-card-header">
+                <strong class="small">Recent audit events</strong>
+                <a href="settings.html" class="small">Full log &rarr;</a>
+              </div>
+              <div class="sl-divider-y" id="opsAuditMount"></div>
+            </section>
           </div>
         </div>
       </main>
     </div>
   </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => SkillLoopComponents.renderAdminShell('overview', 'Admin Overview'));</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SkillLoopComponents.renderAdminShell('overview', 'Ops Home');
+
+      const openInc = SkillLoopData.adminReports.filter(r => r.status === 'Open' || r.status === 'Reviewing');
+      document.getElementById('openIncCount').textContent = `${openInc.length} active`;
+      document.getElementById('opsIncidentsMount').innerHTML = openInc.map(r => `
+        <div class="ops-incident-row">
+          <div class="d-flex flex-wrap align-items-center gap-2 min-w-0">
+            <span class="sl-badge ${r.severity === 'P0' ? 'sl-badge-danger' : 'sl-badge-warning'} font-mono">${r.severity}</span>
+            <strong class="text-truncate">${r.title}</strong>
+            <span class="sl-tag-chip">user:${r.targetId}</span>
+            <span class="sl-tag-chip">cat:${r.category}</span>
+            <span class="sl-tag-chip">region:${r.region}</span>
+          </div>
+          <div class="d-flex align-items-center gap-3 flex-shrink-0">
+            <span class="text-muted-custom tabular-nums">${r.lastEvent} &middot; ${r.count} alerts</span>
+            <a href="reports.html" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact">Triage &rarr;</a>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('opsServicesMount').innerHTML = SkillLoopData.adminServices.map(s => `
+        <div class="ops-service-tile">
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <strong class="font-mono text-truncate" style="font-size:12px;">${s.name}</strong>
+            <span class="sl-dot ${s.status === 'healthy' ? 'sl-dot-success' : 'sl-dot-warning'} sl-dot-pulse" title="${s.status}"></span>
+          </div>
+          <div class="ops-service-metric"><span>Error rate</span><strong class="${s.status !== 'healthy' ? 'text-warning-custom' : ''}">${s.errRate}</strong></div>
+          <div class="ops-service-metric"><span>p95 latency</span><strong>${s.latency}</strong></div>
+          <div class="ops-service-metric"><span>Requests</span><strong>${s.volume}</strong></div>
+        </div>`).join('');
+
+      const buildStrip = (id, warnIdxs = []) => {
+        const el = document.getElementById(id);
+        let h = '';
+        for (let i = 0; i < 30; i++) {
+          h += `<span class="uptime-bar ${warnIdxs.includes(i) ? 'is-warn' : ''}"></span>`;
+        }
+        el.innerHTML = h;
+      };
+      buildStrip('uptime1', [11]);
+      buildStrip('uptime2', [4, 5, 22, 27, 28]);
+
+      document.getElementById('opsAuditMount').innerHTML = SkillLoopData.auditLogs.map(a => `
+        <div class="ops-incident-row">
+          <div class="min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <span class="sl-tag-chip">${a.action}</span>
+              <strong class="text-truncate">${a.target}</strong>
+            </div>
+            <div class="text-muted-custom" style="font-size:11px;">${a.actor} &middot; <span class="font-mono">${a.diff}</span></div>
+          </div>
+          <span class="text-muted-custom tabular-nums" style="font-size:11px;">${a.time}</span>
+        </div>`).join('');
+    });
+  </script>
 </body>
 </html>
