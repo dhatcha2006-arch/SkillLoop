@@ -1,5 +1,8 @@
 /* ==========================================================================
-   User Dashboard Shell (Sidebar, Topbar, Chat, Timeline, Kanban)
+   SkillLoop User Dashboard Shell & Real-World Patterns
+   References: USR-01 (Frappe CRM Pipeline), USR-04 (Frappe LMS),
+               USR-06 (KB Portal), USR-07 (3-Pane Conversation + Facts),
+               USR-08 (Gameplan Feed), USR-09 (NocoDB Calendar)
    ========================================================================== */
 
 .app-shell {
@@ -8,6 +11,7 @@
   background-color: var(--bg);
 }
 
+/* Slim Collapsible Sidebar (USR-01 Frappe CRM discipline) */
 .app-sidebar {
   width: var(--sidebar-width);
   background-color: var(--surface);
@@ -19,45 +23,46 @@
   bottom: 0;
   left: 0;
   z-index: 1040;
-  transition: transform var(--dur-panel) var(--ease-out);
+  transition: width var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
 }
 
 .app-sidebar-header {
   height: var(--topbar-height);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-3);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-muted);
 }
 
 .app-sidebar-nav {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .app-nav-group {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
-  padding: var(--space-4) var(--space-3) var(--space-1);
+  padding: var(--space-3) 10px var(--space-1);
 }
 
 .app-nav-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
+  padding: 6px 10px;
   border-radius: var(--radius-md);
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
+  position: relative;
   transition: background-color var(--dur-hover), color var(--dur-hover);
 }
 
@@ -65,17 +70,68 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.app-nav-link-inner i {
+  font-size: 0.95rem;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
 }
 
 .app-nav-link:hover {
-  background-color: var(--surface-sunken);
+  background-color: var(--surface-hover);
   color: var(--text);
 }
 
 .app-nav-link.active {
-  background-color: var(--primary-soft);
-  color: var(--primary);
+  background-color: var(--surface-sunken);
+  color: var(--text);
   font-weight: 600;
+}
+
+.app-nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background-color: var(--link);
+}
+
+.app-sidebar-footer {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--border-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Collapsed sidebar on desktop */
+@media (min-width: 992px) {
+  body.sidebar-collapsed .app-sidebar {
+    width: var(--sidebar-collapsed);
+  }
+  body.sidebar-collapsed .app-main {
+    margin-left: var(--sidebar-collapsed);
+  }
+  body.sidebar-collapsed .app-nav-label,
+  body.sidebar-collapsed .app-nav-group,
+  body.sidebar-collapsed .app-nav-badge,
+  body.sidebar-collapsed .pub-brand-text,
+  body.sidebar-collapsed .app-sidebar-footer-text {
+    display: none;
+  }
+  body.sidebar-collapsed .app-nav-link {
+    justify-content: center;
+    padding: 8px;
+  }
+  body.sidebar-collapsed .app-sidebar-header {
+    justify-content: center;
+  }
 }
 
 .app-main {
@@ -84,26 +140,57 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  transition: margin-left var(--dur-panel) var(--ease-out);
 }
 
 .app-topbar {
   height: var(--topbar-height);
-  background-color: var(--surface);
+  background-color: var(--bg);
   border-bottom: 1px solid var(--border);
-  padding: 0 var(--space-6);
+  padding: 0 var(--space-4);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
   position: sticky;
   top: 0;
   z-index: 1020;
 }
 
+.app-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+
+.app-breadcrumb .crumb-root {
+  color: var(--text-muted);
+}
+
+.app-breadcrumb .crumb-sep {
+  color: var(--border-strong);
+}
+
+.app-breadcrumb .crumb-current {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .app-content {
-  padding: var(--space-6);
-  max-width: 1280px;
+  padding: var(--space-4) var(--space-6) var(--space-8);
+  max-width: 1320px;
   width: 100%;
   margin-inline: auto;
+}
+
+.app-content-flush {
+  padding: 0;
+  max-width: none;
 }
 
 @media (max-width: 991px) {
@@ -126,7 +213,7 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(26, 25, 23, 0.45);
+  background: var(--backdrop);
   z-index: 1035;
 }
 
@@ -134,105 +221,428 @@
   display: block;
 }
 
-/* Chat Interface */
-.chat-layout {
+/* ==========================================================================
+   USR-01 Frappe CRM: Horizontal Kanban Pipeline
+   ========================================================================== */
+.kanban-board {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  height: calc(100vh - 150px);
-  min-height: 500px;
+  grid-template-columns: repeat(4, minmax(265px, 1fr));
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding-bottom: var(--space-3);
+  align-items: start;
+}
+
+.kanban-col {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.kanban-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.kanban-col-body {
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.kanban-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--dur-hover), box-shadow var(--dur-hover);
+}
+
+.kanban-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.kanban-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-muted);
+  gap: 4px;
+}
+
+/* ==========================================================================
+   USR-07 Frappe Helpdesk: 3-Pane Conversation + Facts & Timeline Rail
+   ========================================================================== */
+.helpdesk-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 290px;
+  height: calc(100vh - var(--topbar-height));
+  min-height: 540px;
+  background: var(--bg);
+}
+
+@media (max-width: 1199px) {
+  .helpdesk-layout {
+    grid-template-columns: 250px 1fr;
+  }
+  .helpdesk-facts-rail {
+    display: none !important;
+  }
 }
 
 @media (max-width: 767px) {
-  .chat-layout {
+  .helpdesk-layout {
     grid-template-columns: 1fr;
+    height: calc(100vh - var(--topbar-height));
   }
-  .chat-sidebar.is-hidden-mobile {
-    display: none;
-  }
-  .chat-main.is-hidden-mobile {
-    display: none;
+  .helpdesk-threads.is-hidden-mobile,
+  .helpdesk-convo.is-hidden-mobile {
+    display: none !important;
   }
 }
 
-.chat-sidebar {
+.helpdesk-threads {
   border-right: 1px solid var(--border);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.helpdesk-threads-list {
+  flex: 1;
   overflow-y: auto;
 }
 
 .chat-thread-item {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-muted);
   cursor: pointer;
   transition: background-color var(--dur-hover);
+  border-left: 2px solid transparent;
 }
 
-.chat-thread-item:hover,
+.chat-thread-item:hover {
+  background-color: var(--surface-hover);
+}
+
 .chat-thread-item.active {
-  background-color: var(--surface-sunken);
+  background-color: var(--bg);
+  border-left-color: var(--link);
 }
 
-.chat-main {
+.helpdesk-convo {
   display: flex;
   flex-direction: column;
-  height: 100%;
   min-width: 0;
+  overflow: hidden;
+  background: var(--bg);
 }
 
-.chat-messages {
+.helpdesk-messages {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Flat bordered message card (USR-07 Helpdesk discipline) */
+.hd-msg-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-raised);
+}
+
+.hd-msg-card.is-me {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.hd-msg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: 6px;
+}
+
+.helpdesk-facts-rail {
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  overflow-y: auto;
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  background-color: var(--bg);
 }
 
-.chat-bubble {
-  max-width: 72%;
-  padding: 10px 14px;
-  border-radius: var(--radius-lg);
-  font-size: 0.9375rem;
-  line-height: 1.45;
+.hd-fact-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  font-size: var(--text-xs);
+  align-items: center;
 }
 
-.chat-bubble-them {
-  align-self: flex-start;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-bottom-left-radius: 4px;
+.hd-fact-label {
+  color: var(--text-muted);
 }
 
-.chat-bubble-me {
-  align-self: flex-end;
-  background-color: var(--primary);
-  color: var(--on-primary);
-  border-bottom-right-radius: 4px;
+/* ==========================================================================
+   USR-04 Frappe LMS: Learning Track Content + Outline Panel
+   ========================================================================== */
+.lms-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
 }
 
-.chat-meta {
-  font-size: 0.75rem;
-  margin-top: 4px;
-  opacity: 0.75;
+@media (min-width: 992px) {
+  .lms-layout {
+    grid-template-columns: 1fr 310px;
+  }
 }
 
-/* Timeline */
-.sl-timeline {
-  position: relative;
-  padding-left: 24px;
-  border-left: 2px solid var(--border);
+.lms-outline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-muted);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: background-color var(--dur-hover), color var(--dur-hover);
+}
+
+.lms-outline-item:last-child {
+  border-bottom: none;
+}
+
+.lms-outline-item:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.lms-outline-item.active {
+  background: var(--link-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   USR-08 Gameplan: Feed with Unread Marker Dots
+   ========================================================================== */
+.feed-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .feed-layout {
+    grid-template-columns: 230px 1fr;
+  }
+}
+
+.feed-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-muted);
+  transition: background-color var(--dur-hover);
+}
+
+.feed-row:last-child {
+  border-bottom: none;
+}
+
+.feed-row:hover {
+  background: var(--surface-hover);
+}
+
+.feed-row.is-unread {
+  background: var(--surface);
+}
+
+.feed-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--link);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   USR-09 NocoDB: Month Calendar + Mini Picker Side Rail
+   ========================================================================== */
+.cal-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .cal-layout {
+    grid-template-columns: 1fr 270px;
+  }
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.cal-dow {
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-cell {
+  min-height: 92px;
+  padding: 6px;
+  border-right: 1px solid var(--border-muted);
+  border-bottom: 1px solid var(--border-muted);
+  background: var(--surface-raised);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: 4px;
+}
+
+@media (max-width: 640px) {
+  .cal-cell {
+    min-height: 60px;
+    padding: 3px;
+  }
+}
+
+.cal-cell.is-muted {
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.cal-cell.is-today .cal-day-num {
+  background: var(--link);
+  color: var(--on-primary);
+  border-radius: var(--radius-full);
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-day-num {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-event-pill {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--info-border);
+  background: var(--info-soft);
+  color: var(--info);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+
+.cal-event-pill.is-teaching {
+  border-color: var(--success-border);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.cal-event-pill.is-cancelled {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger);
+  text-decoration: line-through;
+}
+
+.mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.mini-cal-day {
+  padding: 4px 0;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-cal-day.is-today {
+  background: var(--link);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+.mini-cal-day.has-event {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+}
+
+/* Vertical Timeline (USR-07 & Overview) */
+.sl-timeline {
+  position: relative;
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .sl-timeline-item {
@@ -241,11 +651,33 @@
 
 .sl-timeline-dot {
   position: absolute;
-  left: -31px;
-  top: 4px;
-  width: 12px;
-  height: 12px;
+  left: -23px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--primary);
-  border: 2px solid var(--surface);
+  background: var(--bg);
+  border: 2px solid var(--link);
+}
+
+.sl-timeline-dot.is-success {
+  border-color: var(--success);
+}
+
+.sl-timeline-dot.is-warning {
+  border-color: var(--warning);
+}
+
+/* Primer Profile Two-Column Layout */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .profile-layout {
+    grid-template-columns: 280px 1fr;
+  }
 }

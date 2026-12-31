@@ -1,0 +1,314 @@
+/* ==========================================================================
+   3D-09 Interactive CSS3D Skill Deck (Sphere | Helix | Ring | Grid)
+   Adapted directly from REAL_WORLD_PREMIUM_UI_UX_3D_ENGINEERING_HANDBOOK.pdf p. 22
+   Reference: css3d_periodictable — real clickable HTML elements in 3D space!
+   Semantic COL-03 Polaris tokens only. Zero raw HEX values.
+   ========================================================================== */
+
+.deck3d-shell {
+  background: var(--surface-ink);
+  border: 1px solid var(--surface-ink-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.deck3d-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--surface-ink-border);
+  background: var(--surface-ink-raised);
+}
+
+.deck3d-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface-ink);
+  border: 1px solid var(--surface-ink-border);
+  border-radius: var(--radius-md);
+}
+
+.deck3d-mode-btn {
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-on-ink-muted);
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.deck3d-mode-btn:hover {
+  color: var(--text-on-ink);
+}
+
+.deck3d-mode-btn.active {
+  background: var(--text-on-ink);
+  color: var(--surface-ink);
+  font-weight: 600;
+}
+
+.deck3d-stage {
+  position: relative;
+  height: 390px;
+  perspective: 1100px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.07), transparent 62%),
+    var(--surface-ink);
+}
+
+.deck3d-stage:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 575px) {
+  .deck3d-stage {
+    height: 320px;
+    perspective: 900px;
+  }
+}
+
+.deck3d-world {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Real clickable HTML skill card orbiting inside 3D space */
+.deck3d-card {
+  position: absolute;
+  width: 112px;
+  height: 80px;
+  margin-left: -56px;
+  margin-top: -40px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  color: var(--text-on-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms var(--ease-out),
+              background-color 200ms var(--ease-out),
+              box-shadow 200ms var(--ease-out);
+  will-change: transform;
+}
+
+.deck3d-card:hover {
+  border-color: var(--text-on-ink);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+  text-decoration: none;
+  color: var(--text-on-ink);
+}
+
+.deck3d-card[data-cat="Design"] {
+  border-color: rgba(95, 209, 188, 0.45);
+  background: rgba(1, 75, 64, 0.42);
+}
+
+.deck3d-card[data-cat="Engineering"] {
+  border-color: rgba(110, 168, 254, 0.45);
+  background: rgba(0, 91, 211, 0.28);
+}
+
+.deck3d-card[data-cat="Data"] {
+  border-color: rgba(230, 207, 92, 0.45);
+  background: rgba(79, 71, 0, 0.42);
+}
+
+.deck3d-card[data-cat="Languages"] {
+  border-color: rgba(240, 128, 144, 0.45);
+  background: rgba(142, 11, 33, 0.36);
+}
+
+.deck3d-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+
+.deck3d-card-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.deck3d-card-meta {
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+.deck3d-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--surface-ink-border);
+  background: var(--surface-ink-raised);
+  font-size: 12px;
+  color: var(--text-on-ink-muted);
+}
+
+/* Continuous Skill Exchange Ticker Marquee */
+.sl-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 12px 0;
+}
+
+.sl-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  animation: slMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.sl-marquee:hover .sl-marquee-track {
+  animation-play-state: paused;
+}
+
+.sl-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.sl-marquee-item strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@keyframes slMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Editorial Dark Showcase Band (Stripe / Shopify / Linear polish) */
+.pub-band-ink {
+  background: var(--surface-ink);
+  color: var(--text-on-ink);
+  border-top: 1px solid var(--surface-ink-border);
+  border-bottom: 1px solid var(--surface-ink-border);
+  padding: var(--space-16) 0;
+}
+
+.pub-band-ink h2,
+.pub-band-ink h3,
+.pub-band-ink strong {
+  color: var(--text-on-ink);
+}
+
+.pub-band-ink p {
+  color: var(--text-on-ink-muted);
+}
+
+.ink-step-card {
+  background: var(--surface-ink-raised);
+  border: 1px solid var(--surface-ink-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  height: 100%;
+  transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ink-step-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--text-on-ink-muted);
+  }
+}
+
+/* Portrait Showcase Cards (Airbnb / editorial human feel) */
+.partner-portrait-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .partner-portrait-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+  .partner-portrait-card:hover .partner-portrait-media img {
+    transform: scale(1.05);
+  }
+}
+
+.partner-portrait-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+
+.partner-portrait-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 420ms var(--ease-out);
+}
+
+.partner-match-float {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--surface-ink);
+  color: var(--text-on-ink);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck3d-card { transition: none !important; }
+  .sl-marquee-track { animation: none !important; }
+}
