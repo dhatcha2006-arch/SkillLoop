@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Learning Progress — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Learning Progress — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,45 +18,139 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content">
-        <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="sl-card p-4 h-100">
-              <h2 class="h5 fw-bold mb-4">Active Skill Tracks</h2>
-              <div class="mb-4">
-                <div class="d-flex justify-content-between small fw-semibold mb-1"><span>Python &amp; Flask Basics</span><span>65%</span></div>
-                <div class="sl-progress"><div class="sl-progress-bar" style="width: 65%;"></div></div>
-              </div>
-              <div class="mb-4">
-                <div class="d-flex justify-content-between small fw-semibold mb-1"><span>SQL &amp; Data Modeling</span><span>40%</span></div>
-                <div class="sl-progress"><div class="sl-progress-bar" style="width: 40%;"></div></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="sl-card p-4 h-100">
-              <h2 class="h5 fw-bold mb-4">Learning History</h2>
-              <div class="sl-timeline">
-                <div class="sl-timeline-item">
-                  <span class="sl-timeline-dot"></span>
-                  <div class="fw-semibold small">SQL Joins &amp; Indexing</div>
-                  <div class="small text-muted-custom">Completed with Lucas Vance &middot; Dec 24</div>
-                </div>
-                <div class="sl-timeline-item">
-                  <span class="sl-timeline-dot"></span>
-                  <div class="fw-semibold small">Python Virtual Environments</div>
-                  <div class="small text-muted-custom">Completed with Maya Lin &middot; Dec 15</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <main class="app-content" id="main-content">
+        <!-- Track Tabs -->
+        <div class="sl-tabs mb-4" id="trackTabs"></div>
+
+        <!-- USR-04 Frappe LMS Content + Right Outline Rail -->
+        <div class="lms-layout">
+          <section class="sl-card overflow-hidden" id="lmsMainMount"></section>
+          <aside class="sl-card overflow-hidden" id="lmsOutlineMount"></aside>
         </div>
       </main>
     </div>
   </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => SkillLoopComponents.renderUserDashboardShell('progress', 'Learning Progress'));</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      SkillLoopComponents.renderUserDashboardShell('progress', 'Progress Tracks');
+      const tracks = SkillLoopData.learningTracks;
+      const paramTrack = new URLSearchParams(window.location.search).get('track');
+      let tIdx = Math.max(0, tracks.findIndex(t => t.id === paramTrack));
+      let mIdx = Math.max(0, tracks[tIdx].modules.findIndex(m => m.status === 'current'));
+
+      function calcProgress(track) {
+        return Math.round((track.modules.filter(m => m.status === 'done').length / track.modules.length) * 100);
+      }
+
+      function renderTabs() {
+        document.getElementById('trackTabs').innerHTML = tracks.map((t, i) => `
+          <button type="button" class="sl-tab-btn ${i === tIdx ? 'active' : ''}" data-trk="${i}">
+            ${t.title} <span class="sl-tab-count">${calcProgress(t)}%</span>
+          </button>`).join('');
+        document.querySelectorAll('[data-trk]').forEach(b => b.addEventListener('click', () => {
+          tIdx = Number(b.dataset.trk);
+          mIdx = Math.max(0, tracks[tIdx].modules.findIndex(m => m.status === 'current'));
+          renderAll();
+        }));
+      }
+
+      function renderMain() {
+        const track = tracks[tIdx];
+        const mod = track.modules[mIdx];
+        document.getElementById('lmsMainMount').innerHTML = `
+          <div class="sl-card-header">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+              <span class="sl-tag-chip">${track.category}</span>
+              <span class="small text-muted-custom text-truncate">Mentor: ${track.partner}</span>
+            </div>
+            <div class="d-flex gap-1">
+              <button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" id="prevModBtn" ${mIdx === 0 ? 'disabled' : ''}>&larr; Prev</button>
+              <button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" id="nextModBtn" ${mIdx === track.modules.length - 1 ? 'disabled' : ''}>Next &rarr;</button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+              <div>
+                <h1 class="h4 fw-semibold mb-1">${mod.title}</h1>
+                <span class="small text-muted-custom"><i class="bi bi-clock me-1"></i>${mod.duration}</span>
+              </div>
+              <span class="sl-badge ${mod.status === 'done' ? 'sl-badge-success' : mod.status === 'current' ? 'sl-badge-info' : 'sl-badge-neutral'}">
+                <i class="bi ${mod.status === 'done' ? 'bi-check-circle-fill' : 'bi-circle'}"></i>
+                ${mod.status === 'done' ? 'Completed' : mod.status === 'current' ? 'In progress' : 'Upcoming'}
+              </span>
+            </div>
+            <p class="small reading-width mb-4">${mod.summary}</p>
+            <div class="sl-card-muted p-3 mb-4">
+              <div class="fw-semibold small mb-2">Session checklist</div>
+              <div class="d-flex flex-column gap-2">
+                ${mod.checklist.map((item, i) => `
+                  <label class="form-check d-flex align-items-center gap-2 mb-0 small" style="cursor:pointer;">
+                    <input class="form-check-input m-0" type="checkbox" ${mod.status === 'done' || (mod.status === 'current' && i === 0) ? 'checked' : ''}>
+                    <span>${item}</span>
+                  </label>`).join('')}
+              </div>
+            </div>
+            <div class="p-3 border border-subtle rounded-2 mb-4 small">
+              <div class="fw-semibold mb-1"><i class="bi bi-journal-text me-1"></i>Session notes</div>
+              <div class="text-muted-custom">${mod.notes}</div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn-sl btn-sl-primary" id="toggleDoneBtn">
+                ${mod.status === 'done' ? '<i class="bi bi-arrow-counterclockwise"></i> Mark incomplete' : '<i class="bi bi-check2"></i> Mark module complete'}
+              </button>
+              <a href="sessions.html" class="btn-sl btn-sl-outline"><i class="bi bi-calendar-event"></i> Schedule next</a>
+            </div>
+          </div>`;
+
+        document.getElementById('prevModBtn').addEventListener('click', () => { if (mIdx > 0) { mIdx--; renderAll(); } });
+        document.getElementById('nextModBtn').addEventListener('click', () => { if (mIdx < track.modules.length - 1) { mIdx++; renderAll(); } });
+        document.getElementById('toggleDoneBtn').addEventListener('click', () => {
+          mod.status = mod.status === 'done' ? 'current' : 'done';
+          renderAll();
+          SkillLoopApp.showToast(mod.status === 'done' ? 'Module marked complete!' : 'Module reopened.', 'success');
+        });
+      }
+
+      function renderOutline() {
+        const track = tracks[tIdx];
+        const pct = calcProgress(track);
+        document.getElementById('lmsOutlineMount').innerHTML = `
+          <div class="p-3 border-bottom border-muted-custom bg-surface">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong class="small">Course outline</strong>
+              <span class="small fw-semibold tabular-nums">${pct}% completed</span>
+            </div>
+            <div class="sl-progress"><div class="sl-progress-bar" style="width:${pct}%;"></div></div>
+          </div>
+          <div>
+            ${track.modules.map((m, i) => `
+              <button type="button" class="lms-outline-item ${i === mIdx ? 'active' : ''}" data-mod="${i}">
+                <i class="bi ${m.status === 'done' ? 'bi-check-circle-fill text-success-custom' : i === mIdx ? 'bi-play-circle-fill text-link-custom' : 'bi-circle text-muted-custom'} mt-1"></i>
+                <div class="min-w-0">
+                  <div class="text-truncate">${m.title}</div>
+                  <div class="text-muted-custom" style="font-size:11px;">${m.duration}</div>
+                </div>
+              </button>`).join('')}
+          </div>`;
+        document.querySelectorAll('[data-mod]').forEach(b => b.addEventListener('click', () => {
+          mIdx = Number(b.dataset.mod);
+          renderAll();
+        }));
+      }
+
+      function renderAll() {
+        renderTabs();
+        renderMain();
+        renderOutline();
+        SkillLoopApp.animateSwap(document.getElementById('lmsMainMount'));
+      }
+      renderAll();
+    });
+  </script>
 </body>
 </html>
