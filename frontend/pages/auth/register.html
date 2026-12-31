@@ -4,35 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Account — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/auth.css">
 </head>
 <body>
   <div class="auth-wrapper">
     <div class="auth-brand-panel">
-      <a href="../../index.html" class="d-inline-flex align-items-center gap-2 text-white text-decoration-none fw-bold fs-4">
-        <i class="bi bi-arrow-repeat"></i> SkillLoop
-      </a>
-      <div>
-        <h2 class="display-6 fw-bold text-white mb-3">Start exchanging skills in minutes.</h2>
-        <p class="text-white-50 mb-0">Join 18,400+ learners trading design, engineering, data, and language skills.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="../../index.html" class="pub-brand"><span class="pub-brand-mark"><i class="bi bi-arrow-repeat"></i></span><span>SkillLoop</span></a>
+        <button type="button" class="btn-sl btn-sl-ghost btn-sl-icon" data-theme-toggle onclick="SkillLoopApp.toggleTheme()" aria-label="Toggle theme"><i class="bi bi-moon"></i></button>
       </div>
-      <div class="small text-white-50">&copy; 2026 SkillLoop Community</div>
+      <div>
+        <h2 class="h3 fw-bold mb-2">Teach one skill. Learn another.</h2>
+        <p class="small text-muted-custom mb-4">Create your free learner profile to match with verified peers, manage exchange requests, and track progress milestones.</p>
+        <div class="sl-timeline">
+          <div class="sl-timeline-item"><span class="sl-timeline-dot is-success"></span><div class="small fw-semibold">Create profile &amp; add skills</div></div>
+          <div class="sl-timeline-item"><span class="sl-timeline-dot"></span><div class="small fw-semibold">Verify email address</div></div>
+          <div class="sl-timeline-item"><span class="sl-timeline-dot"></span><div class="small fw-semibold">Send your first exchange request</div></div>
+        </div>
+      </div>
+      <div class="small text-muted-custom">&copy; 2026 SkillLoop Community</div>
     </div>
 
-    <div class="auth-form-panel">
-      <div class="auth-card">
-        <div class="mb-4">
-          <h1 class="h3 fw-bold mb-1">Create your account</h1>
-          <p class="small text-muted-custom mb-0">Free forever for peer-to-peer skill swaps.</p>
-        </div>
+    <main class="auth-form-panel" id="main-content">
+      <div class="auth-card" style="max-width:440px;">
+        <h1 class="h4 fw-semibold mb-1">Create your account</h1>
+        <p class="small text-muted-custom mb-3">Free for peer-to-peer skill exchange.</p>
 
-        <form data-sl-validate data-success-msg="Account created! Please verify your email." data-redirect="verify-email.html">
+        <form data-sl-validate data-success-msg="Account created! Verify your email next." data-redirect="verify-email.html">
           <div class="mb-3">
             <label class="sl-label" for="regName">Full Name</label>
             <input type="text" id="regName" class="sl-input" required placeholder="Aarav Mehta">
@@ -41,42 +46,43 @@
           <div class="mb-3">
             <label class="sl-label" for="regEmail">Email Address</label>
             <input type="email" id="regEmail" class="sl-input" required placeholder="you@example.com">
-            <div class="sl-error-msg">Valid email is required.</div>
+            <div class="sl-error-msg">Enter a valid email address.</div>
           </div>
           <div class="mb-3">
-            <label class="sl-label" for="regRole">Primary Focus</label>
+            <label class="sl-label" for="regRole">Account Role</label>
             <select id="regRole" class="sl-select">
-              <option value="both">Both Teach &amp; Learn (Recommended)</option>
-              <option value="learner">Primarily Learning</option>
-              <option value="mentor">Primarily Mentoring</option>
+              <option value="both">Teach &amp; Learn (Recommended)</option>
+              <option value="learner">Primarily Learner</option>
+              <option value="mentor">Primarily Mentor</option>
             </select>
           </div>
           <div class="row g-2 mb-3">
             <div class="col-sm-6">
               <label class="sl-label" for="regPass">Password</label>
               <input type="password" id="regPass" class="sl-input" required placeholder="Min 8 chars">
+              <div class="sl-error-msg">Password is required.</div>
             </div>
             <div class="col-sm-6">
               <label class="sl-label" for="regConfirm">Confirm Password</label>
-              <input type="password" id="regConfirm" class="sl-input" required placeholder="Repeat password">
+              <input type="password" id="regConfirm" class="sl-input" required data-match="regPass" placeholder="Repeat password">
+              <div class="sl-error-msg">Passwords must match.</div>
             </div>
           </div>
-          <div class="form-check mb-4">
+          <div class="form-check mb-3">
             <input class="form-check-input" type="checkbox" id="regTerms" required>
             <label class="form-check-label small text-muted-custom" for="regTerms">
-              I agree to the <a href="#">Terms of Service</a> and <a href="#">Community Guidelines</a>.
+              I agree to the <a href="../public/about.html">Terms</a> and <a href="../public/community.html">Community Guidelines</a>.
             </label>
+            <div class="sl-error-msg">Please accept the terms to continue.</div>
           </div>
-          <button type="submit" class="btn-sl btn-sl-primary w-100 mb-3">Create Account</button>
+          <button type="submit" class="btn-sl btn-sl-primary w-100">Create account</button>
         </form>
-
-        <div class="text-center small text-muted-custom">
-          Already have an account? <a href="login.html" class="fw-semibold">Log in</a>
-        </div>
       </div>
-    </div>
+      <div class="auth-card mt-3 text-center py-3 small" style="max-width:440px;">
+        Already have an account? <a href="login.html" class="fw-medium">Log in</a>
+      </div>
+    </main>
   </div>
-
   <script src="../../assets/js/core/app.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Explore Skills — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
@@ -15,38 +15,43 @@
 <body data-base="../..">
   <div id="pub-navbar-mount"></div>
 
-  <main class="pub-section">
-    <div class="container-custom">
-      <div class="mb-5">
-        <span class="pub-eyebrow">Skill Directory</span>
-        <h1 class="h2 fw-bold mb-2">Explore skills &amp; learning partners</h1>
-        <p class="mb-0">Search by skill, filter by category, and preview verified providers.</p>
+  <main id="main-content">
+    <!-- USR-06 Frappe Helpdesk: Search-led Portal Header -->
+    <section class="portal-search-hero">
+      <div class="container-custom">
+        <span class="pub-eyebrow">explore / directory</span>
+        <h1 class="h2 fw-bold mb-2">What skill do you want to swap next?</h1>
+        <p class="small text-muted-custom mb-4 mx-auto" style="max-width:52ch;">Search by skill, tool, or mentor name—then filter by category or availability.</p>
+        <div class="portal-search-box">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" id="exploreSearch" class="sl-input" placeholder="Search skills (e.g. Flask, Figma, SQL, Spanish)..." aria-label="Search skills">
+          <span class="sl-kbd search-kbd">/</span>
+        </div>
+        <div class="sl-filter-pills justify-content-center mt-3" id="exploreCatPills"></div>
       </div>
+    </section>
 
-      <!-- Search & Filter Bar -->
-      <div class="sl-card p-3 p-md-4 mb-4">
-        <div class="row g-3">
-          <div class="col-md-6">
-            <input type="text" id="exploreSearch" class="sl-input" placeholder="Search skills (e.g. Python, Figma, SQL)...">
-          </div>
-          <div class="col-md-4">
-            <select id="exploreCategory" class="sl-select">
-              <option value="all">All Categories</option>
-              <option value="Engineering">Engineering &amp; Code</option>
-              <option value="Design">Design &amp; Creative</option>
-              <option value="Data">Data &amp; Analytics</option>
-              <option value="Languages">Languages &amp; Writing</option>
+    <section class="pub-section pt-5">
+      <div class="container-custom">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div class="small text-muted-custom tabular-nums" id="exploreCount">Showing 8 providers</div>
+          <div class="d-flex align-items-center gap-2">
+            <select id="exploreAvail" class="sl-select" style="width:auto;min-height:32px;font-size:12px;" aria-label="Filter availability">
+              <option value="all">Any availability</option>
+              <option value="Weekends">Weekends</option>
+              <option value="Weekday">Weekdays</option>
+              <option value="Flexible">Flexible</option>
             </select>
-          </div>
-          <div class="col-md-2">
-            <button id="exploreReset" class="btn-sl btn-sl-outline w-100">Reset</button>
+            <div class="sl-segmented" role="group" aria-label="View mode">
+              <button type="button" class="sl-seg-btn active" data-view="grid"><i class="bi bi-grid"></i> Grid</button>
+              <button type="button" class="sl-seg-btn" data-view="list"><i class="bi bi-list-ul"></i> List</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Listings Grid -->
-      <div class="row g-4" id="exploreGrid"></div>
-    </div>
+        <div id="exploreMount"></div>
+      </div>
+    </section>
   </main>
 
   <div id="pub-footer-mount"></div>
@@ -58,57 +63,118 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       SkillLoopComponents.renderPublicLayout('explore');
-      const grid = document.getElementById('exploreGrid');
-      const search = document.getElementById('exploreSearch');
-      const cat = document.getElementById('exploreCategory');
-      const reset = document.getElementById('exploreReset');
+      const params = new URLSearchParams(window.location.search);
+      let activeCat = params.get('cat') || 'all';
+      let viewMode = 'grid';
 
-      function render(list) {
+      const searchEl = document.getElementById('exploreSearch');
+      const availEl = document.getElementById('exploreAvail');
+      const pillsEl = document.getElementById('exploreCatPills');
+      const mount = document.getElementById('exploreMount');
+      const countEl = document.getElementById('exploreCount');
+
+      // Keyboard "/" focuses search (USR-06 convention)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchEl.focus();
+        }
+      });
+
+      const cats = [{ name: 'all', label: 'All' }, ...SkillLoopData.categories.map(c => ({ name: c.name, label: c.name }))];
+      function renderPills() {
+        pillsEl.innerHTML = cats.map(c => {
+          const n = c.name === 'all' ? SkillLoopData.partners.length : SkillLoopData.partners.filter(p => p.category === c.name).length;
+          return `<button type="button" class="sl-filter-pill ${activeCat === c.name ? 'active' : ''}" data-cat="${c.name}">${c.label} <span class="count">${n}</span></button>`;
+        }).join('');
+        pillsEl.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+          activeCat = b.dataset.cat;
+          renderPills();
+          renderResults();
+        }));
+      }
+
+      function renderResults() {
+        const q = searchEl.value.trim().toLowerCase();
+        const av = availEl.value;
+        const list = SkillLoopData.partners.filter(p => {
+          const mCat = activeCat === 'all' || p.category === activeCat;
+          const mAv = av === 'all' || p.availability.includes(av);
+          const mQ = !q || p.name.toLowerCase().includes(q) || p.title.toLowerCase().includes(q) ||
+            p.teaches.some(t => t.toLowerCase().includes(q)) || p.wants.some(w => w.toLowerCase().includes(q));
+          return mCat && mAv && mQ;
+        });
+
+        countEl.textContent = `Showing ${list.length} of ${SkillLoopData.partners.length} providers`;
+
         if (!list.length) {
-          grid.innerHTML = `<div class="col-12"><div class="sl-empty-state"><i class="bi bi-search"></i><h3 class="h5">No matching skills found</h3><p class="small mb-0">Try adjusting your search or category filter.</p></div></div>`;
+          mount.innerHTML = `
+            <div class="sl-state-box">
+              <i class="bi bi-search"></i>
+              <h2 class="h6 fw-semibold mb-1">No matching skills or partners</h2>
+              <p class="small text-muted-custom mb-3">Try a broader keyword or clear the active category filter.</p>
+              <button type="button" class="btn-sl btn-sl-outline btn-sl-sm" id="clearExploreBtn">Reset filters</button>
+            </div>`;
+          document.getElementById('clearExploreBtn').addEventListener('click', () => {
+            searchEl.value = ''; availEl.value = 'all'; activeCat = 'all'; renderPills(); renderResults();
+          });
           return;
         }
-        grid.innerHTML = list.map(p => `
-          <div class="col-md-6 col-lg-4">
-            <div class="sl-card sl-card-interactive p-4 h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="sl-avatar">${p.initials}</div>
-                    <div>
-                      <div class="fw-bold">${p.name}</div>
-                      <div class="small text-muted-custom">${p.location}</div>
-                    </div>
-                  </div>
-                  <span class="sl-badge sl-badge-primary">${p.experience}</span>
+
+        if (viewMode === 'list') {
+          mount.innerHTML = `<div class="sl-table-card sl-view-enter"><div class="sl-divider-y">${list.map((p, i) => `
+            <div class="p-3 sl-spotlight sl-stagger-item d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3" style="--i:${i};">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                ${SkillLoopApp.avatarHtml(p, '', '../..')}
+                <div class="min-w-0">
+                  <div class="d-flex flex-wrap align-items-center gap-2"><strong class="small">${p.name}</strong><span class="sl-badge sl-badge-neutral">${p.category}</span><span class="small text-muted-custom">${p.location}</span></div>
+                  <div class="text-muted-custom" style="font-size:12px;">Teaches: ${p.teaches.join(', ')} &middot; Wants: ${p.wants[0]}</div>
                 </div>
-                <p class="small mb-3">${p.bio}</p>
-                <div class="mb-2 small"><strong>Teaches:</strong> ${p.teaches.map(t => `<span class="sl-badge sl-badge-neutral me-1">${t}</span>`).join('')}</div>
-                <div class="mb-3 small"><strong>Wants:</strong> ${p.wants.join(', ')}</div>
               </div>
-              <div class="d-flex align-items-center justify-content-between pt-3 border-top">
-                <span class="small text-muted-custom"><i class="bi bi-star-fill text-warning"></i> ${p.rating} (${p.reviews})</span>
-                <a href="../dashboard/partner-details.html" class="btn-sl btn-sl-primary btn-sl-sm">View Provider</a>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span class="small text-muted-custom tabular-nums"><i class="bi bi-star-fill text-warning-custom"></i> ${p.rating}</span>
+                <a href="../dashboard/partner-details.html" class="btn-sl btn-sl-primary btn-sl-sm btn-sl-shutter">View profile</a>
               </div>
-            </div>
-          </div>
-        `).join('');
+            </div>`).join('')}</div></div>`;
+        } else {
+          mount.innerHTML = `<div class="row g-3 sl-view-enter">${list.map((p, i) => `
+            <div class="col-md-6 col-lg-4 sl-stagger-item" style="--i:${i};">
+              <div class="sl-card sl-spotlight sl-card-lift p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                      ${SkillLoopApp.avatarHtml(p, '', '../..')}
+                      <div class="min-w-0">
+                        <div class="fw-semibold small text-truncate">${p.name}</div>
+                        <div class="text-muted-custom text-truncate" style="font-size:12px;">${p.title}</div>
+                      </div>
+                    </div>
+                    <span class="sl-badge sl-badge-success tabular-nums">${p.matchScore}%</span>
+                  </div>
+                  <p class="small mb-3">${p.bio}</p>
+                  <div class="d-flex flex-wrap gap-1 mb-2">${p.teaches.map(t => `<span class="sl-tag-chip">${t}</span>`).join('')}</div>
+                  <div class="text-muted-custom mb-3" style="font-size:12px;"><i class="bi bi-arrow-left-right me-1"></i>Wants: ${p.wants[0]}</div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between pt-3 border-top border-muted-custom">
+                  <span class="small text-muted-custom tabular-nums"><i class="bi bi-star-fill text-warning-custom"></i> ${p.rating} (${p.reviews})</span>
+                  <a href="../dashboard/partner-details.html" class="btn-sl btn-sl-outline btn-sl-sm">Inspect</a>
+                </div>
+              </div>
+            </div>`).join('')}</div>`;
+        }
       }
 
-      function filter() {
-        const q = search.value.toLowerCase();
-        const filtered = SkillLoopData.partners.filter(p =>
-          p.name.toLowerCase().includes(q) ||
-          p.teaches.some(t => t.toLowerCase().includes(q)) ||
-          p.wants.some(w => w.toLowerCase().includes(q))
-        );
-        render(filtered);
-      }
+      document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        viewMode = b.dataset.view;
+        renderResults();
+      }));
 
-      search.addEventListener('input', filter);
-      cat.addEventListener('change', filter);
-      reset.addEventListener('click', () => { search.value = ''; cat.value = 'all'; filter(); });
-      render(SkillLoopData.partners);
+      searchEl.addEventListener('input', renderResults);
+      availEl.addEventListener('change', renderResults);
+      renderPills();
+      renderResults();
     });
   </script>
 </body>
