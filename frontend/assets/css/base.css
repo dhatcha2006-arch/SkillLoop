@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Base Styles, Typography, Utilities & Motion
+   SkillLoop Base Styles, Typography, Accessibility & Motion
+   Uses semantic COL-01 tokens only. Zero raw HEX values.
    ========================================================================== */
 
 *,
@@ -18,18 +19,26 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.55;
   overflow-x: hidden;
+  transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+
+/* Dense workspace tool typography (14px allowed in dashboards) */
+body.app-dense {
+  font-size: var(--text-sm);
 }
 
 h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
+  font-family: var(--font-display);
   color: var(--text);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
 }
 
 p {
@@ -45,11 +54,41 @@ a {
 
 a:hover {
   color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.no-underline:hover,
+.btn-sl:hover,
+.app-nav-link:hover,
+.pub-brand:hover,
+.pub-nav-link:hover,
+.sl-card-link:hover {
+  text-decoration: none;
 }
 
 :focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+
+/* Skip to main content link (Accessibility Rule J) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-2);
+  z-index: 2000;
+  background: var(--bg);
+  color: var(--link);
+  border: 2px solid var(--focus);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.skip-link:focus {
+  left: var(--space-2);
 }
 
 .font-mono {
@@ -62,6 +101,54 @@ a:hover {
 
 .text-muted-custom {
   color: var(--text-muted) !important;
+}
+
+.text-primary-custom {
+  color: var(--primary) !important;
+}
+
+.text-link-custom {
+  color: var(--link) !important;
+}
+
+.text-success-custom {
+  color: var(--success) !important;
+}
+
+.text-warning-custom {
+  color: var(--warning) !important;
+}
+
+.text-danger-custom {
+  color: var(--danger) !important;
+}
+
+.reading-width {
+  max-width: var(--reading-max);
+}
+
+.border-subtle {
+  border-color: var(--border) !important;
+}
+
+.border-muted-custom {
+  border-color: var(--border-muted) !important;
+}
+
+.bg-surface {
+  background-color: var(--surface) !important;
+}
+
+.bg-canvas {
+  background-color: var(--bg) !important;
+}
+
+.bg-raised {
+  background-color: var(--surface-raised) !important;
+}
+
+.bg-sunken {
+  background-color: var(--surface-sunken) !important;
 }
 
 .container-custom {
@@ -77,10 +164,109 @@ a:hover {
   }
 }
 
-/* Scroll Reveal Animation */
+/* Override Bootstrap light-mode hardcodes for COL-01 Dark compatibility */
+.dropdown-menu {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  padding: var(--space-1);
+}
+
+.dropdown-item {
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.dropdown-divider {
+  border-color: var(--border-muted);
+}
+
+.modal-content {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--border-muted);
+}
+
+.btn-close {
+  filter: none;
+}
+
+[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(180%);
+}
+
+.offcanvas {
+  background-color: var(--surface-raised);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.form-check-input {
+  background-color: var(--bg);
+  border-color: var(--border-strong);
+}
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.form-check-input:focus {
+  box-shadow: var(--focus-ring);
+  border-color: var(--focus);
+}
+
+.accordion-item {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.accordion-button {
+  background-color: var(--surface-raised);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.accordion-button::after {
+  filter: none;
+}
+
+[data-theme="dark"] .accordion-button::after {
+  filter: invert(1) grayscale(100%) brightness(180%);
+}
+
+.accordion-body {
+  color: var(--text-secondary);
+}
+
+/* Scroll reveal (purpose: hierarchy on marketing sections only; never paragraphs) */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition: opacity var(--dur-page) var(--ease-out), transform var(--dur-page) var(--ease-out);
 }
 
@@ -89,7 +275,25 @@ a:hover {
   transform: translateY(0);
 }
 
-/* Reduced Motion */
+/* Subtle horizontal/vertical hairline dividers */
+.sl-divider-y > * + * {
+  border-top: 1px solid var(--border-muted);
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion (Master System Rule G) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
