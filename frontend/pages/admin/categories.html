@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Skill Categories — SkillLoop Admin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Categories &amp; Skills — SkillLoop Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
   <link rel="stylesheet" href="../../assets/css/admin.css">
 </head>
@@ -18,27 +19,59 @@
     <div id="admin-shell-mount"></div>
     <div class="app-main">
       <div id="admin-topbar-mount"></div>
-      <main class="app-content">
-        <div class="d-flex justify-content-end mb-4">
-          <button class="btn-sl btn-sl-primary btn-sl-sm" data-bs-toggle="modal" data-bs-target="#addCatModal"><i class="bi bi-plus-lg"></i> Add Category</button>
+      <main class="app-content" id="main-content">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h1 class="h5 fw-semibold mb-0">Skill Category Management</h1>
+            <p class="small text-muted-custom mb-0">Split folder rail + searchable skills table modeled on ADM-03 (OpenObserve Alert Rules).</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-sl btn-sl-outline btn-sl-sm" data-bs-toggle="modal" data-bs-target="#addCatModal"><i class="bi bi-folder-plus"></i> New category</button>
+            <button type="button" class="btn-sl btn-sl-primary btn-sl-sm" data-bs-toggle="modal" data-bs-target="#addSkillModal"><i class="bi bi-plus-lg"></i> Add skill</button>
+          </div>
         </div>
-        <div class="row g-4" id="adminCatGrid"></div>
+
+        <div class="folder-split">
+          <!-- ADM-03 Folder Rail -->
+          <aside class="sl-card-muted p-2">
+            <div class="sl-input-icon-wrap mb-2">
+              <i class="bi bi-search"></i>
+              <input type="text" id="folderSearch" class="sl-input" style="min-height:30px;font-size:12px;" placeholder="Filter folders...">
+            </div>
+            <div id="folderRail" class="d-flex flex-column gap-1"></div>
+          </aside>
+
+          <!-- Skills Data Table -->
+          <div id="skillsTableMount"></div>
+        </div>
       </main>
     </div>
   </div>
 
-  <div class="modal fade" id="addCatModal" tabindex="-1">
-    <div class="modal-dialog">
+  <!-- Add Category Modal -->
+  <div class="modal fade" id="addCatModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
       <form class="modal-content" id="addCatForm">
-        <div class="modal-header"><h5 class="modal-title fw-bold">Add Skill Category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-        <div class="modal-body">
-          <label class="sl-label">Category Name</label>
-          <input type="text" id="newCatName" class="sl-input" required placeholder="e.g. AI & Machine Learning">
+        <div class="modal-header"><h5 class="modal-title fw-semibold">Add skill category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body d-flex flex-column gap-3">
+          <div><label class="sl-label">Category name</label><input id="catNameInp" class="sl-input" required placeholder="e.g. Cloud & DevOps"></div>
+          <div><label class="sl-label">Demand level</label><select id="catDemandInp" class="sl-select"><option>High</option><option>Rising</option><option>Steady</option><option>Niche</option></select></div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn-sl btn-sl-outline btn-sl-sm" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn-sl btn-sl-primary btn-sl-sm">Save Category</button>
+        <div class="modal-footer"><button type="button" class="btn-sl btn-sl-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn-sl btn-sl-primary">Create folder</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Skill Modal -->
+  <div class="modal fade" id="addSkillModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="addSkillForm">
+        <div class="modal-header"><h5 class="modal-title fw-semibold">Add catalog skill</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body d-flex flex-column gap-3">
+          <div><label class="sl-label">Skill name</label><input id="sklNameInp" class="sl-input" required placeholder="e.g. Docker Compose"></div>
+          <div><label class="sl-label">Category folder</label><select id="sklCatInp" class="sl-select"></select></div>
         </div>
+        <div class="modal-footer"><button type="button" class="btn-sl btn-sl-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn-sl btn-sl-primary">Add skill</button></div>
       </form>
     </div>
   </div>
@@ -47,33 +80,94 @@
   <script src="../../assets/js/data/demo-data.js"></script>
   <script src="../../assets/js/core/app.js"></script>
   <script src="../../assets/js/core/components.js"></script>
+  <script src="../../assets/js/core/table.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      SkillLoopComponents.renderAdminShell('categories', 'Skill Category Management');
+      SkillLoopComponents.renderAdminShell('categories', 'Categories & Skills');
       const cats = [...SkillLoopData.categories];
-      function render() {
-        document.getElementById('adminCatGrid').innerHTML = cats.map((c, i) => `
-          <div class="col-md-4">
-            <div class="sl-card p-4 d-flex justify-content-between align-items-center">
-              <div>
-                <div class="fw-bold">${c.name}</div>
-                <div class="small text-muted-custom">${c.count} skills</div>
-              </div>
-              <button class="btn-sl btn-sl-ghost btn-sl-sm text-danger" onclick="delCat(${i})"><i class="bi bi-trash"></i></button>
-            </div>
-          </div>
-        `).join('');
+      const skills = [...SkillLoopData.skillsCatalog];
+      let activeFolder = 'all';
+
+      const tbl = SkillLoopTable.create({
+        mountId: 'skillsTableMount',
+        rows: skills,
+        pageSize: 8,
+        csvName: 'skillloop-skills.csv',
+        searchPlaceholder: 'Search skills...',
+        filters: [{ label: 'All', value: 'all' }, { label: 'Active', value: 'Active' }, { label: 'Review', value: 'Review' }],
+        filterFn: (r, f) => (activeFolder === 'all' || r.category === activeFolder) && (f === 'all' || r.status === f),
+        searchFn: (r, q) => r.name.toLowerCase().includes(q) || r.category.toLowerCase().includes(q) || r.id.toLowerCase().includes(q),
+        columns: [
+          { key: 'id', label: 'ID', sortable: true, render: (r) => `<span class="font-mono">${r.id}</span>` },
+          { key: 'name', label: 'Skill', sortable: true, render: (r) => `<strong>${r.name}</strong>` },
+          { key: 'category', label: 'Folder', sortable: true, render: (r) => `<span class="sl-tag-chip">${r.category}</span>` },
+          { key: 'mentors', label: 'Mentors', numeric: true, sortable: true },
+          { key: 'learners', label: 'Learners', numeric: true, sortable: true },
+          { key: 'demand', label: 'Demand', sortable: true },
+          { key: 'status', label: 'Status', sortable: true, render: (r) => `<span class="sl-badge ${r.status === 'Active' ? 'sl-badge-success' : 'sl-badge-warning'}">${r.status}</span>` }
+        ],
+        bulkActions: [{ id: 'approve', label: 'Mark Active', handler: (ids, rows, done) => { rows.forEach(r => { if (ids.includes(r.id)) r.status = 'Active'; }); done(); SkillLoopApp.showToast('Updated skill status.', 'success'); }}],
+        renderActions: (r) => `<button type="button" class="btn-sl btn-sl-danger-outline btn-sl-sm btn-sl-sm-compact" onclick="deleteSkill('${r.id}')"><i class="bi bi-trash"></i></button>`,
+        renderMobileCard: (r) => `<div class="d-flex justify-content-between mb-1"><strong>${r.name}</strong><span class="sl-badge sl-badge-neutral">${r.status}</span></div><div class="text-muted-custom" style="font-size:12px;">${r.category} &middot; ${r.mentors} mentors / ${r.learners} learners</div>`
+      });
+
+      function renderFolders() {
+        const fq = document.getElementById('folderSearch').value.trim().toLowerCase();
+        const rail = document.getElementById('folderRail');
+        const list = [{ name: 'all', label: 'All Categories' }, ...cats].filter(c => !fq || c.label.toLowerCase().includes(fq) || c.name.toLowerCase().includes(fq));
+        rail.innerHTML = list.map(c => {
+          const cnt = c.name === 'all' ? skills.length : skills.filter(s => s.category === c.name).length;
+          return `<button type="button" class="folder-item ${activeFolder === c.name ? 'active' : ''}" data-fld="${c.name}">
+            <span class="text-truncate"><i class="bi ${activeFolder === c.name ? 'bi-folder2-open' : 'bi-folder2'} me-2"></i>${c.label || c.name}</span>
+            <span class="sl-tab-count">${cnt}</span>
+          </button>`;
+        }).join('');
+        rail.querySelectorAll('[data-fld]').forEach(b => b.addEventListener('click', () => {
+          activeFolder = b.dataset.fld;
+          renderFolders();
+          tbl.refresh();
+        }));
+        document.getElementById('sklCatInp').innerHTML = cats.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
       }
-      window.delCat = (i) => { cats.splice(i, 1); render(); SkillLoopApp.showToast('Category deleted.', 'default'); };
+
+      window.deleteSkill = (id) => {
+        SkillLoopApp.confirmAction({
+          title: `Delete skill ${id}?`,
+          body: 'This removes the skill from the catalog (simulated in Demo Mode).',
+          confirmLabel: 'Delete',
+          danger: true,
+          onConfirm: () => {
+            const idx = skills.findIndex(s => s.id === id);
+            if (idx > -1) skills.splice(idx, 1);
+            tbl.setRows(skills);
+            renderFolders();
+            SkillLoopApp.showToast(`Deleted ${id}.`, 'info');
+          }
+        });
+      };
+
+      document.getElementById('folderSearch').addEventListener('input', renderFolders);
       document.getElementById('addCatForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        cats.push({ name: document.getElementById('newCatName').value, count: 0 });
-        render();
+        const name = document.getElementById('catNameInp').value.trim();
+        cats.push({ id: 'cat_' + Date.now(), name, label: name, demand: document.getElementById('catDemandInp').value });
         bootstrap.Modal.getInstance(document.getElementById('addCatModal')).hide();
         e.target.reset();
-        SkillLoopApp.showToast('Category added!', 'success');
+        renderFolders();
+        SkillLoopApp.showToast(`Added category "${name}".`, 'success');
       });
-      render();
+      document.getElementById('addSkillForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sklNameInp').value.trim();
+        skills.unshift({ id: 'SKL-' + (skills.length + 1), name, category: document.getElementById('sklCatInp').value, mentors: 0, learners: 0, demand: 'Steady', status: 'Review' });
+        bootstrap.Modal.getInstance(document.getElementById('addSkillModal')).hide();
+        e.target.reset();
+        tbl.setRows(skills);
+        renderFolders();
+        SkillLoopApp.showToast(`Added "${name}" for review.`, 'success');
+      });
+
+      renderFolders();
     });
   </script>
 </body>
