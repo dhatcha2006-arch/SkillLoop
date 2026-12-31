@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Skills — SkillLoop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>My Skills — SkillLoop Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/public.css">
   <link rel="stylesheet" href="../../assets/css/dashboard.css">
 </head>
 <body data-base="../..">
@@ -17,66 +18,43 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <main class="app-content">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-          <p class="small text-muted-custom mb-0">Manage what you teach and what you want to learn.</p>
-          <button class="btn-sl btn-sl-primary btn-sl-sm" data-bs-toggle="modal" data-bs-target="#addSkillModal">
-            <i class="bi bi-plus-lg"></i> Add Skill
-          </button>
+      <main class="app-content" id="main-content">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <p class="small text-muted-custom mb-0">Keep your offered and wanted skills current to improve partner matching accuracy.</p>
+          <button type="button" class="btn-sl btn-sl-primary btn-sl-sm" data-bs-toggle="modal" data-bs-target="#addSkillModal"><i class="bi bi-plus-lg"></i> Add skill</button>
         </div>
 
         <div class="row g-4">
           <div class="col-lg-6">
-            <div class="sl-card p-4 h-100">
-              <h2 class="h5 fw-bold mb-3">Skills I Can Teach</h2>
-              <div id="teachSkillsList" class="d-flex flex-column gap-3"></div>
-            </div>
+            <section class="sl-table-card">
+              <div class="sl-card-header"><h2 class="h6 fw-semibold mb-0">Skills I Can Teach</h2><span class="sl-tab-count" id="teachCount">3</span></div>
+              <div class="sl-divider-y" id="teachMount"></div>
+            </section>
           </div>
           <div class="col-lg-6">
-            <div class="sl-card p-4 h-100">
-              <h2 class="h5 fw-bold mb-3">Skills I Want to Learn</h2>
-              <div id="learnSkillsList" class="d-flex flex-column gap-3"></div>
-            </div>
+            <section class="sl-table-card">
+              <div class="sl-card-header"><h2 class="h6 fw-semibold mb-0">Skills I Want to Learn</h2><span class="sl-tab-count" id="learnCount">2</span></div>
+              <div class="sl-divider-y" id="learnMount"></div>
+            </section>
           </div>
         </div>
       </main>
     </div>
   </div>
 
-  <!-- Add Skill Modal -->
-  <div class="modal fade" id="addSkillModal" tabindex="-1">
-    <div class="modal-dialog">
+  <div class="modal fade" id="addSkillModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
       <form class="modal-content" id="addSkillForm">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Add a Skill</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
+        <div class="modal-header"><h5 class="modal-title fw-semibold">Add skill</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
         <div class="modal-body d-flex flex-column gap-3">
-          <div>
-            <label class="sl-label">Skill Name</label>
-            <input type="text" id="newSkillName" class="sl-input" required placeholder="e.g. TypeScript">
+          <div><label class="sl-label" for="skName">Skill name</label><input id="skName" class="sl-input" required placeholder="e.g. TypeScript"></div>
+          <div class="row g-2">
+            <div class="col-6"><label class="sl-label" for="skType">List</label><select id="skType" class="sl-select"><option value="teach">I Can Teach</option><option value="learn">I Want to Learn</option></select></div>
+            <div class="col-6"><label class="sl-label" for="skCat">Category</label><select id="skCat" class="sl-select"><option>Engineering</option><option>Design</option><option>Data</option><option>Languages</option><option>Product</option></select></div>
           </div>
-          <div>
-            <label class="sl-label">Type</label>
-            <select id="newSkillType" class="sl-select">
-              <option value="teach">Skill I Can Teach</option>
-              <option value="learn">Skill I Want to Learn</option>
-            </select>
-          </div>
-          <div>
-            <label class="sl-label">Proficiency</label>
-            <select id="newSkillLevel" class="sl-select">
-              <option>Beginner</option>
-              <option>Intermediate</option>
-              <option>Advanced</option>
-              <option>Expert</option>
-            </select>
-          </div>
+          <div><label class="sl-label" for="skLevel">Proficiency</label><select id="skLevel" class="sl-select"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn-sl btn-sl-outline btn-sl-sm" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn-sl btn-sl-primary btn-sl-sm">Save Skill</button>
-        </div>
+        <div class="modal-footer"><button type="button" class="btn-sl btn-sl-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn-sl btn-sl-primary">Save skill</button></div>
       </form>
     </div>
   </div>
@@ -92,48 +70,62 @@
       const learn = [...SkillLoopData.currentUser.skillsWanted];
 
       function render() {
-        document.getElementById('teachSkillsList').innerHTML = teach.map((s, i) => `
-          <div class="p-3 rounded-3 border d-flex justify-content-between align-items-center">
-            <div>
-              <div class="fw-bold">${s.name}</div>
-              <div class="small text-muted-custom">${s.level} &middot; ${s.sessions || 0} sessions</div>
-            </div>
-            <button class="btn-sl btn-sl-ghost btn-sl-sm text-danger" onclick="removeSkill('teach', ${i})"><i class="bi bi-trash"></i></button>
-          </div>
-        `).join('');
+        document.getElementById('teachCount').textContent = teach.length;
+        document.getElementById('learnCount').textContent = learn.length;
 
-        document.getElementById('learnSkillsList').innerHTML = learn.map((s, i) => `
-          <div class="p-3 rounded-3 border d-flex justify-content-between align-items-center">
-            <div>
-              <div class="fw-bold">${s.name}</div>
-              <div class="small text-muted-custom">Target: ${s.level}</div>
-            </div>
-            <button class="btn-sl btn-sl-ghost btn-sl-sm text-danger" onclick="removeSkill('learn', ${i})"><i class="bi bi-trash"></i></button>
-          </div>
-        `).join('');
+        document.getElementById('teachMount').innerHTML = !teach.length
+          ? `<div class="p-4 text-center small text-muted-custom">No teaching skills yet.</div>`
+          : teach.map((s, i) => `
+            <div class="p-3 d-flex justify-content-between align-items-center gap-3">
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1"><strong class="small">${SkillLoopApp.escapeHtml(s.name)}</strong><span class="sl-tag-chip">${s.category}</span><span class="sl-badge sl-badge-success">${s.level}</span></div>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="sl-progress flex-grow-1" style="max-width:160px;"><div class="sl-progress-bar" style="width:${s.proficiency || 75}%;"></div></div>
+                  <span class="text-muted-custom tabular-nums" style="font-size:11px;">${s.sessions || 0} sessions taught</span>
+                </div>
+              </div>
+              <button type="button" class="btn-sl btn-sl-ghost btn-sl-icon text-danger-custom" onclick="removeSk('teach',${i})" aria-label="Delete ${s.name}"><i class="bi bi-trash"></i></button>
+            </div>`).join('');
+
+        document.getElementById('learnMount').innerHTML = !learn.length
+          ? `<div class="p-4 text-center small text-muted-custom">No learning goals yet.</div>`
+          : learn.map((s, i) => `
+            <div class="p-3 d-flex justify-content-between align-items-center gap-3">
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1"><strong class="small">${SkillLoopApp.escapeHtml(s.name)}</strong><span class="sl-tag-chip">${s.category}</span><span class="sl-badge sl-badge-info">Target: ${s.level}</span></div>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="sl-progress flex-grow-1" style="max-width:160px;"><div class="sl-progress-bar" style="width:${s.progress || 10}%;background:var(--link);"></div></div>
+                  <span class="text-muted-custom tabular-nums" style="font-size:11px;">${s.progress || 0}% complete</span>
+                </div>
+              </div>
+              <button type="button" class="btn-sl btn-sl-ghost btn-sl-icon text-danger-custom" onclick="removeSk('learn',${i})" aria-label="Delete ${s.name}"><i class="bi bi-trash"></i></button>
+            </div>`).join('');
       }
 
-      window.removeSkill = (type, idx) => {
-        if (type === 'teach') teach.splice(idx, 1);
-        else learn.splice(idx, 1);
+      window.removeSk = (type, idx) => {
+        const arr = type === 'teach' ? teach : learn;
+        const removed = arr.splice(idx, 1)[0];
         render();
-        SkillLoopApp.showToast('Skill removed.', 'default');
+        SkillLoopApp.showToast(`Removed "${removed.name}".`, 'info', () => {
+          arr.splice(idx, 0, removed);
+          render();
+        });
       };
 
       document.getElementById('addSkillForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('newSkillName').value.trim();
-        const type = document.getElementById('newSkillType').value;
-        const level = document.getElementById('newSkillLevel').value;
+        const name = document.getElementById('skName').value.trim();
+        const type = document.getElementById('skType').value;
+        const category = document.getElementById('skCat').value;
+        const level = document.getElementById('skLevel').value;
         if (!name) return;
-        if (type === 'teach') teach.push({ name, level, sessions: 0 });
-        else learn.push({ name, level });
-        render();
+        if (type === 'teach') teach.push({ name, category, level, proficiency: 75, sessions: 0 });
+        else learn.push({ name, category, level, progress: 5 });
         bootstrap.Modal.getInstance(document.getElementById('addSkillModal')).hide();
         e.target.reset();
-        SkillLoopApp.showToast('Skill added!', 'success');
+        render();
+        SkillLoopApp.showToast(`Added "${name}" to your skills.`, 'success');
       });
-
       render();
     });
   </script>
