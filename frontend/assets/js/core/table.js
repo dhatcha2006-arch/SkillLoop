@@ -1,5 +1,5 @@
 /**
- * SkillLoop Reusable Data Table Engine (ADM-02 OpenObserve + Master System Rule F)
+ * SkillLoop Reusable Data Table Engine (+ Master System Rule F)
  * Supports: search, filter chips, column sort, pagination, bulk selection,
  *           column visibility, CSV export, sticky headers, mobile card fallback.
  */
