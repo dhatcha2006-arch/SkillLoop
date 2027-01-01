@@ -19,7 +19,7 @@
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
       <main class="app-content" id="main-content" style="max-width:920px;">
-        <!-- ADM-07 Logto Tabs + 2-Column Settings -->
+        <!-- Tabs + 2-Column Settings -->
         <div class="sl-tabs mb-4">
           <button type="button" class="sl-tab-btn active" data-stab="account">Account</button>
           <button type="button" class="sl-tab-btn" data-stab="privacy">Privacy</button>
@@ -38,13 +38,13 @@
     document.addEventListener('DOMContentLoaded', () => {
       SkillLoopComponents.renderUserDashboardShell('settings', 'Settings');
       const panes = {
-        account: `<form class="sl-card px-4 py-2 mb-4" data-sl-validate data-success-msg="Account updated (Demo Mode).">
+        account: `<form class="sl-card px-4 py-2 mb-4" data-sl-validate data-success-msg="Account updated.">
           <div class="sl-settings-row">
             <div><h2 class="h6 fw-semibold mb-1">Account email</h2><p class="small text-muted-custom mb-0">Used for login and session reminders.</p></div>
-            <div><label class="sl-label" for="stEmail">Email</label><input id="stEmail" type="email" class="sl-input" required value="aarav.mehta@skillloop.demo"></div>
+            <div><label class="sl-label" for="stEmail">Email</label><input id="stEmail" type="email" class="sl-input" required value="karthik.sub@example.org"></div>
           </div>
           <div class="sl-settings-row">
-            <div><h2 class="h6 fw-semibold mb-1">Appearance</h2><p class="small text-muted-custom mb-0">Exact COL-03 Shopify Polaris light &amp; dark palettes.</p></div>
+            <div><h2 class="h6 fw-semibold mb-1">Appearance</h2><p class="small text-muted-custom mb-0">Exact Switch between crisp light and dark appearance.</p></div>
             <div><button type="button" class="btn-sl btn-sl-outline" onclick="SkillLoopApp.toggleTheme()"><i class="bi bi-circle-half"></i> Toggle light / dark theme</button></div>
           </div>
           <div class="py-3 text-end"><button type="submit" class="btn-sl btn-sl-primary">Save changes</button></div>
@@ -74,7 +74,7 @@
             </div>
           </div>
         </div>`,
-        security: `<form class="sl-card px-4 py-2" data-sl-validate data-success-msg="Password updated (Demo Mode).">
+        security: `<form class="sl-card px-4 py-2" data-sl-validate data-success-msg="Password updated.">
           <div class="sl-settings-row">
             <div><h2 class="h6 fw-semibold mb-1">Change password</h2><p class="small text-muted-custom mb-0">Use a unique password of 8+ characters.</p></div>
             <div class="d-flex flex-column gap-3">
