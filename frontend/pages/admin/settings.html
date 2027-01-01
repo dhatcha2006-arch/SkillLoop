@@ -20,7 +20,7 @@
     <div class="app-main">
       <div id="admin-topbar-mount"></div>
       <main class="app-content" id="main-content" style="max-width:1020px;">
-        <!-- ADM-08 Flagsmith Feature Flags + Read-only Exportable Audit Log -->
+        <!-- Feature Flags + Read-only Exportable Audit Log -->
         <div class="sl-tabs mb-4">
           <button type="button" class="sl-tab-btn active" data-atab="flags">Feature Flags <span class="sl-tab-count">5</span></button>
           <button type="button" class="sl-tab-btn" data-atab="audit">Audit Log <span class="sl-tab-count" id="auditCnt">4</span></button>
@@ -50,7 +50,7 @@
         if (tab === 'flags') {
           m.innerHTML = `<section class="sl-table-card">
             <div class="sl-card-header">
-              <strong class="small">Environment: <span class="font-mono">demo-data</span></strong>
+              <strong class="small">Environment: <span class="font-mono">production</span></strong>
               <span class="text-muted-custom" style="font-size:11px;">High-risk toggles require confirmation</span>
             </div>
             <div>
@@ -91,13 +91,13 @@
             SkillLoopApp.exportCsv('skillloop-audit-log.csv', ['Time','Actor','Action','Target','Diff'], logs.map(l => [l.time, l.actor, l.action, l.target, l.diff]));
           });
         } else {
-          m.innerHTML = `<form class="sl-card px-4 py-2" data-sl-validate data-success-msg="System configuration saved (Demo Mode).">
+          m.innerHTML = `<form class="sl-card px-4 py-2" data-sl-validate data-success-msg="System configuration saved.">
             <div class="sl-settings-row">
               <div><h2 class="h6 fw-semibold mb-1">Platform identity</h2><p class="small text-muted-custom mb-0">Shown in email digests and support footers.</p></div>
               <div><label class="sl-label">Platform name</label><input class="sl-input" required value="SkillLoop Community"></div>
             </div>
             <div class="sl-settings-row">
-              <div><h2 class="h6 fw-semibold mb-1">Theme preview</h2><p class="small text-muted-custom mb-0">Verify COL-03 contrast in both light and dark modes.</p></div>
+              <div><h2 class="h6 fw-semibold mb-1">Theme preview</h2><p class="small text-muted-custom mb-0">Verify colour contrast in both light and dark modes.</p></div>
               <div><button type="button" class="btn-sl btn-sl-outline" onclick="SkillLoopApp.toggleTheme()"><i class="bi bi-circle-half"></i> Toggle light / dark theme</button></div>
             </div>
             <div class="py-3 text-end"><button type="submit" class="btn-sl btn-sl-primary">Save configuration</button></div>
@@ -119,7 +119,7 @@
           el.checked = !next;
           SkillLoopApp.confirmAction({
             title: `Toggle high-risk flag?`,
-            body: `Change ${f.name} from ${!next} to ${next} in demo-data environment?`,
+            body: `Change ${f.name} from ${!next} to ${next} in production environment?`,
             confirmLabel: 'Confirm change',
             danger: true,
             onConfirm: apply

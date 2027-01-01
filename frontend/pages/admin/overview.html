@@ -20,7 +20,7 @@
     <div class="app-main">
       <div id="admin-topbar-mount"></div>
       <main class="app-content" id="main-content">
-        <!-- 1. ADM-01 OpenObserve: Active Incidents FIRST (exceptions lead!) -->
+        <!-- 1. Active Incidents FIRST (exceptions lead!) -->
         <section class="sl-card overflow-hidden mb-3">
           <div class="sl-card-header">
             <div class="d-flex align-items-center gap-2">
@@ -32,25 +32,25 @@
           <div id="opsIncidentsMount"></div>
         </section>
 
-        <!-- 2. ADM-01 OpenObserve: Horizontal Service Health Tiles -->
+        <!-- 2. Horizontal Service Health Tiles -->
         <section class="mb-3">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <div class="d-flex align-items-center gap-2">
               <strong class="small">Services</strong>
               <span class="sl-tab-count">6</span>
             </div>
-            <span class="text-muted-custom" style="font-size:11px;">Mock telemetry snapshot</span>
+            <span class="text-muted-custom" style="font-size:11px;">Updated 2 min ago</span>
           </div>
           <div class="ops-service-grid" id="opsServicesMount"></div>
         </section>
 
         <div class="row g-3">
-          <!-- 3. ADM-04 Apache Airflow: Exchange Run-State Distribution Bar + ADM-06 Uptime Strips -->
+          <!-- 3. Exchange Run-State Distribution Bar + ADM-06 Uptime Strips -->
           <div class="col-lg-7 d-flex flex-column gap-3">
             <section class="sl-card p-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <strong class="small">Exchange state distribution</strong>
-                <span class="text-muted-custom tabular-nums" style="font-size:11px;">12,410 total swaps (demo)</span>
+                <span class="text-muted-custom tabular-nums" style="font-size:11px;">1,642 total swaps</span>
               </div>
               <div class="sl-stacked-bar mb-3" role="img" aria-label="Completed 72%, Active 14%, Pending 9%, Disputed 5%">
                 <div class="sl-stacked-seg-success" style="width:72%;"></div>
@@ -66,7 +66,7 @@
               </div>
             </section>
 
-            <!-- ADM-06 Sentry: Availability timeline bars -->
+            <!-- Availability timeline bars -->
             <section class="sl-card overflow-hidden">
               <div class="sl-card-header">
                 <strong class="small">Core platform uptime (last 30 windows)</strong>

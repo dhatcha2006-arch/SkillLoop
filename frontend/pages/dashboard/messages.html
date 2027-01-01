@@ -18,7 +18,7 @@
     <div id="dashboard-shell-mount"></div>
     <div class="app-main">
       <div id="dashboard-topbar-mount"></div>
-      <!-- USR-07 Frappe Helpdesk 3-Pane Conversation + Facts & Timeline Rail -->
+      <!-- 3-Pane Conversation + Facts & Timeline Rail -->
       <main class="app-content app-content-flush" id="main-content">
         <div class="helpdesk-layout">
           <!-- Pane 1: Threads List -->
@@ -37,9 +37,9 @@
             <div class="px-3 py-2 border-bottom border-muted-custom bg-surface d-flex justify-content-between align-items-center gap-2">
               <div class="d-flex align-items-center gap-2 min-w-0">
                 <button type="button" class="btn-sl btn-sl-ghost btn-sl-icon d-md-none" id="mobileBackBtn" aria-label="Back to threads"><i class="bi bi-arrow-left"></i></button>
-                <span class="sl-avatar sl-avatar-sm sl-avatar-tint-2" id="hdHeaderAvatar">ML</span>
+                <span class="sl-avatar sl-avatar-sm sl-avatar-tint-2" id="hdHeaderAvatar">DN</span>
                 <div class="min-w-0">
-                  <div class="fw-semibold small text-truncate" id="hdHeaderName">Maya Lin</div>
+                  <div class="fw-semibold small text-truncate" id="hdHeaderName">Divya Natarajan</div>
                   <div class="text-muted-custom" style="font-size:11px;" id="hdHeaderSub">Active Swap &middot; Online</div>
                 </div>
               </div>
@@ -118,10 +118,10 @@
 
       function renderConversation() {
         const c = convs[activeIdx];
-        document.getElementById('hdHeaderAvatar').innerHTML = c.initials === 'ML'
-          ? '<img src="../../assets/img/avatar-maya.jpg" alt="Maya Lin">'
-          : c.initials === 'LV'
-          ? '<img src="../../assets/img/avatar-lucas.jpg" alt="Lucas Vance">'
+        document.getElementById('hdHeaderAvatar').innerHTML = c.initials === 'DN'
+          ? '<img src="../../assets/img/avatar-meilin.jpg" alt="Divya Natarajan">'
+          : c.initials === 'AN'
+          ? '<img src="../../assets/img/avatar-graham.jpg" alt="Arjun Nair">'
           : c.initials;
         document.getElementById('hdHeaderName').textContent = c.partner;
         document.getElementById('hdHeaderSub').innerHTML = `${c.status} &middot; ${c.online ? '<span class="text-success-custom">Online</span>' : 'Offline'}`;
@@ -198,7 +198,7 @@
         e.preventDefault();
         const text = input.value.trim();
         if (!text) return;
-        convs[activeIdx].messages.push({ id: 'm_' + Date.now(), author: 'Aarav Mehta', initials: 'AM', sender: 'me', time: 'Just now', text });
+        convs[activeIdx].messages.push({ id: 'm_' + Date.now(), author: 'Karthik Subramanian', initials: 'KS', sender: 'me', time: 'Just now', text });
         convs[activeIdx].lastMsg = text;
         convs[activeIdx].time = 'Now';
         input.value = '';
