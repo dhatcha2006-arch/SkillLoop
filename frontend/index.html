@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/public.css">
-  <link rel="stylesheet" href="assets/css/skill-deck-3d.css">
+  <link rel="stylesheet" href="assets/css/skill-deck-3d.css?v=3">
+  <link rel="stylesheet" href="assets/css/uiverse-dark-bg.css?v=3">
 </head>
 <body data-base=".">
   <div id="pub-navbar-mount"></div>
@@ -33,7 +34,7 @@
               <span class="typ-mask"><span class="typ-line">you want next.</span></span>
             </h1>
             <p class="pub-hero-subtitle hero-enter">
-              SkillLoop pairs designers, engineers, and analysts for structured 1-on-1 swaps. Teach Figma, learn Flask — zero tuition fees, built like a real product.
+              SkillLoop pairs designers, engineers, and analysts for structured 1-on-1 swaps. Teach Figma, learn Flask — zero tuition fees, zero commissions, just mutual learning.
             </p>
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3 hero-enter">
               <a href="pages/dashboard/find-partners.html" class="btn-sl btn-sl-primary btn-sl-lg btn-sl-magnetic">
@@ -49,39 +50,29 @@
 
             <div class="hero-enter d-flex align-items-center gap-3 pt-3 border-top border-subtle">
               <div class="hero-avatar-stack" aria-label="Featured learners">
-                <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-maya.jpg" alt="Maya Lin"></span>
-                <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-lucas.jpg" alt="Lucas Vance"></span>
-                <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-sofia.jpg" alt="Sofia Alvarez"></span>
-                <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-aarav.jpg" alt="Aarav Mehta"></span>
+                <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-meilin.jpg" alt="Divya Natarajan"></span>
+                <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-graham.jpg" alt="Arjun Nair"></span>
+                <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-ines.jpg" alt="Sneha Menon"></span>
+                <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-karthik.jpg" alt="Karthik Subramanian"></span>
               </div>
               <div class="small text-muted-custom" style="line-height:1.35;">
                 <strong style="color:var(--text);">Verified practitioners</strong><br>
-                6 disciplines &middot; COL-03 Polaris Light/Dark
+                6 disciplines &middot; Chennai &amp; Global
               </div>
             </div>
           </div>
 
           <div class="col-lg-7 hero-enter">
             <!-- 3D-09: Interactive CSS3D Skill Deck (Sphere | Helix | Ring | Grid) -->
-            <div class="deck3d-shell" aria-label="Interactive 3D skill deck">
-              <div class="deck3d-topbar">
-                <div class="deck3d-modes" id="deckModes" role="group" aria-label="3D layout mode">
-                  <button type="button" class="deck3d-mode-btn active" data-mode="sphere">Sphere</button>
-                  <button type="button" class="deck3d-mode-btn" data-mode="helix">Helix</button>
-                  <button type="button" class="deck3d-mode-btn" data-mode="ring">Ring</button>
-                  <button type="button" class="deck3d-mode-btn" data-mode="grid">Grid</button>
-                </div>
-                <div class="d-flex align-items-center gap-1">
-                  <button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" id="deckPauseBtn" aria-label="Pause rotation"><i class="bi bi-pause-fill"></i></button>
-                  <button type="button" class="btn-sl btn-sl-outline btn-sl-sm btn-sl-sm-compact" id="deckResetBtn" aria-label="Reset view"><i class="bi bi-arrow-counterclockwise"></i></button>
+            <div class="deck3d-shell" aria-label="Interactive skill deck">
+              <div class="deck3d-topbar justify-content-end">
+                <div class="deck3d-modes" id="deckModes" role="tablist" aria-label="Skill deck view">
+                  <button type="button" class="deck3d-mode-btn active" role="tab" aria-selected="true" data-mode="sphere"><i class="bi bi-box me-1"></i>3D View</button>
+                  <button type="button" class="deck3d-mode-btn" role="tab" aria-selected="false" data-mode="grid"><i class="bi bi-grid me-1"></i>Grid</button>
                 </div>
               </div>
               <div class="deck3d-stage">
                 <div class="deck3d-world" id="deck3dWorld"></div>
-              </div>
-              <div class="deck3d-footer">
-                <span><i class="bi bi-hand-index-thumb me-1"></i>Drag to orbit &middot; Click any skill card to explore</span>
-                <span class="font-mono" style="font-size:11px;">3D-09 CSS3D Deck</span>
               </div>
             </div>
           </div>
@@ -114,7 +105,7 @@
           <div>
             <span class="pub-eyebrow">peers / featured</span>
             <h2 class="h2 mb-1">Meet partners trading real skills right now</h2>
-            <p class="small mb-0">Illustrative profiles showing balanced, two-way expertise swaps.</p>
+            <p class="small mb-0">Real-world skill pairs open for structured weekly exchanges.</p>
           </div>
           <a href="pages/dashboard/find-partners.html" class="sl-arrow-link">Filter all partners <i class="bi bi-arrow-right"></i></a>
         </div>
@@ -122,42 +113,139 @@
       </div>
     </section>
 
-    <!-- Inverted Editorial Dark Band (#1a1a1a Polaris showcase) -->
-    <section class="pub-band-ink">
+    <!-- Inverted Editorial Dark Band: Interactive 3-Step Product Walkthrough -->
+    <section class="pub-band-ink" id="howWalkBand">
       <div class="container-custom">
-        <div class="row align-items-end g-3 mb-5 reveal">
-          <div class="col-lg-7">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-5">
             <span class="font-mono small d-block mb-2" style="color:var(--text-on-ink-muted);">how it works / 01–03</span>
-            <h2 class="h2 mb-2">From skill match to finished project in three crisp stages</h2>
-          </div>
-          <div class="col-lg-5 text-lg-end">
-            <div class="row g-3 text-center text-lg-end tabular-nums">
-              <div class="col-4"><div class="h3 fw-bold mb-0" data-count-to="18420" data-count-suffix="+">18,420+</div><div class="small" style="color:var(--text-on-ink-muted);">Learners</div></div>
-              <div class="col-4"><div class="h3 fw-bold mb-0" data-count-to="94" data-count-suffix="%">94%</div><div class="small" style="color:var(--text-on-ink-muted);">Completed</div></div>
-              <div class="col-4"><div class="h3 fw-bold mb-0" data-count-to="4.9" data-count-decimals="1">4.9</div><div class="small" style="color:var(--text-on-ink-muted);">Avg rating</div></div>
+            <h2 class="h2 mb-2">From first profile to finished session</h2>
+            <p class="small mb-4">Click each step to preview how two learners actually run a swap on SkillLoop.</p>
+
+            <div class="d-flex flex-column gap-2 mb-4" id="walkSteps" role="tablist" aria-label="How SkillLoop works steps">
+              <button type="button" class="walk-step-btn active" role="tab" aria-selected="true" data-walk="0">
+                <div class="d-flex gap-3 align-items-start">
+                  <span class="font-mono small mt-1" style="opacity:0.75;">01</span>
+                  <div>
+                    <strong class="d-block small mb-1">Share what you teach &amp; want</strong>
+                    <span class="small" style="color:var(--text-on-ink-muted);">Honest proficiency tags plus your real weekly hours.</span>
+                  </div>
+                </div>
+                <span class="walk-step-progress"></span>
+              </button>
+
+              <button type="button" class="walk-step-btn" role="tab" aria-selected="false" data-walk="1">
+                <div class="d-flex gap-3 align-items-start">
+                  <span class="font-mono small mt-1" style="opacity:0.75;">02</span>
+                  <div>
+                    <strong class="d-block small mb-1">Match &amp; accept in one click</strong>
+                    <span class="small" style="color:var(--text-on-ink-muted);">Review mutual fit and move requests straight into Active Swap.</span>
+                  </div>
+                </div>
+                <span class="walk-step-progress"></span>
+              </button>
+
+              <button type="button" class="walk-step-btn" role="tab" aria-selected="false" data-walk="2">
+                <div class="d-flex gap-3 align-items-start">
+                  <span class="font-mono small mt-1" style="opacity:0.75;">03</span>
+                  <div>
+                    <strong class="d-block small mb-1">Meet, tick off goals &amp; review</strong>
+                    <span class="small" style="color:var(--text-on-ink-muted);">Shared session checklist keeps both sides progressing evenly.</span>
+                  </div>
+                </div>
+                <span class="walk-step-progress"></span>
+              </button>
+            </div>
+
+            <div class="row g-3 tabular-nums pt-3 border-top" style="border-color:var(--surface-ink-border) !important;">
+              <div class="col-4"><div class="h4 fw-bold mb-0" data-count-to="2380" data-count-suffix="+">2,380+</div><div class="small" style="color:var(--text-on-ink-muted);">Learners</div></div>
+              <div class="col-4"><div class="h4 fw-bold mb-0" data-count-to="89" data-count-suffix="%">89%</div><div class="small" style="color:var(--text-on-ink-muted);">Completed</div></div>
+              <div class="col-4"><div class="h4 fw-bold mb-0" data-count-to="4.7" data-count-decimals="1">4.7</div><div class="small" style="color:var(--text-on-ink-muted);">Avg rating</div></div>
             </div>
           </div>
-        </div>
-        <div class="row g-4" data-gsap-stagger>
-          <div class="col-md-4">
-            <div class="ink-step-card">
-              <span class="font-mono small d-block mb-3" style="color:var(--text-on-ink-muted);">STEP 01</span>
-              <h3 class="h5 mb-2">List what you teach &amp; want</h3>
-              <p class="small mb-0">Add skills with honest proficiency bars and overlapping weekly time slots.</p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="ink-step-card">
-              <span class="font-mono small d-block mb-3" style="color:var(--text-on-ink-muted);">STEP 02</span>
-              <h3 class="h5 mb-2">Move through the pipeline</h3>
-              <p class="small mb-0">Accept proposals in a Kanban board (USR-01) and align right beside partner facts (USR-07).</p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="ink-step-card">
-              <span class="font-mono small d-block mb-3" style="color:var(--text-on-ink-muted);">STEP 03</span>
-              <h3 class="h5 mb-2">Book sessions &amp; track progress</h3>
-              <p class="small mb-0">Pin dates to the month calendar (USR-09), check off track modules (USR-04), and review peers.</p>
+
+          <div class="col-lg-7">
+            <div class="walk-stage" id="walkStage">
+              <!-- Scene 0: Profile Card -->
+              <div class="walk-scene active" data-scene="0">
+                <div class="walk-ui-card sl-tilt-3d">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <span class="sl-avatar sl-avatar-lg"><img src="assets/img/avatar-karthik.jpg" alt="Karthik Subramanian"></span>
+                      <div>
+                        <strong class="d-block" style="color:var(--text);">Karthik Subramanian</strong>
+                        <span class="small walk-muted">UI Designer &middot; Chennai (IST)</span>
+                      </div>
+                    </div>
+                    <span class="sl-badge sl-badge-success"><i class="bi bi-patch-check-fill"></i> Verified</span>
+                  </div>
+                  <div class="p-3 rounded-3 mb-2" style="background:var(--bg);">
+                    <div class="small fw-semibold mb-2" style="color:var(--text);">I can teach</div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="sl-badge sl-badge-success">Figma &amp; Components</span>
+                      <span class="sl-badge sl-badge-success">Responsive CSS</span>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-3 mb-3" style="background:var(--bg);">
+                    <div class="small fw-semibold mb-2" style="color:var(--text);">I want to learn</div>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="sl-badge sl-badge-info">Python &amp; Flask Basics</span>
+                      <span class="sl-badge sl-badge-info">SQL Joins</span>
+                    </div>
+                  </div>
+                  <div class="small walk-muted d-flex justify-content-between">
+                    <span><i class="bi bi-clock me-1"></i>Weeknights after 8 PM &amp; Sat</span>
+                    <span class="tabular-nums">Profile 85%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 1: Mutual Match & Accept -->
+              <div class="walk-scene" data-scene="1">
+                <div class="walk-ui-card sl-tilt-3d">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="small fw-semibold" style="color:var(--text);">Two-way swap proposal</span>
+                    <span class="sl-badge sl-badge-success tabular-nums">91% match</span>
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between gap-2 p-3 rounded-3 mb-2" style="background:var(--bg);">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-karthik.jpg" alt="Karthik"></span>
+                      <div class="small"><strong class="d-block" style="color:var(--text);">Karthik</strong><span class="walk-muted" style="font-size:11px;">Teaches Figma</span></div>
+                    </div>
+                    <i class="bi bi-arrow-left-right text-link-custom"></i>
+                    <div class="d-flex align-items-center gap-2 text-end">
+                      <div class="small"><strong class="d-block" style="color:var(--text);">Divya</strong><span class="walk-muted" style="font-size:11px;">Teaches Flask</span></div>
+                      <span class="sl-avatar sl-avatar-sm"><img src="assets/img/avatar-meilin.jpg" alt="Divya"></span>
+                    </div>
+                  </div>
+                  <p class="small mb-3">“Could we do two 45-min swaps a week? I can share a small Flask form example and you can critique my admin screen.”</p>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn-sl btn-sl-primary flex-grow-1" id="walkAcceptBtn" onclick="this.classList.add('is-success');this.innerHTML='<i class=\'bi bi-check2\'></i> Accepted — chat unlocked';">Accept swap</button>
+                    <a href="pages/dashboard/requests.html" class="btn-sl btn-sl-outline">Open board</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: Session Calendar & Progress Checklist -->
+              <div class="walk-scene" data-scene="2">
+                <div class="walk-ui-card sl-tilt-3d">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                      <strong class="d-block small" style="color:var(--text);">Flask Blueprints &amp; Forms</strong>
+                      <span class="small walk-muted tabular-nums">Dec 31 &middot; 20:00 IST &middot; 60 min</span>
+                    </div>
+                    <span class="sl-badge sl-badge-info">Active</span>
+                  </div>
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <div class="walk-check-item"><i class="bi bi-check-circle-fill text-success-custom"></i><span style="color:var(--text);">1. Virtualenv &amp; folder layout</span></div>
+                    <div class="walk-check-item"><i class="bi bi-check-circle-fill text-success-custom"></i><span style="color:var(--text);">2. Routes &amp; HTTP status codes</span></div>
+                    <div class="walk-check-item"><i class="bi bi-check-circle-fill text-success-custom"></i><span style="color:var(--text);">3. Blueprints &amp; Jinja base layout</span></div>
+                    <div class="walk-check-item"><i class="bi bi-play-circle-fill text-link-custom"></i><strong style="color:var(--text);">4. Form validation &amp; CSRF (tonight)</strong></div>
+                  </div>
+                  <div class="d-flex justify-content-between small mb-1" style="color:var(--text);"><span>Track progress</span><strong class="tabular-nums">60%</strong></div>
+                  <div class="sl-progress"><div class="sl-progress-bar" style="width:60%;"></div></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -170,8 +258,8 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 reveal">
           <div>
             <span class="pub-eyebrow">workspace / architecture</span>
-            <h2 class="h2 mb-1">Every workflow uses a real-world layout</h2>
-            <p class="small mb-0">No repetitive card walls — each screen matches the task.</p>
+            <h2 class="h2 mb-1">Designed around every step of a swap</h2>
+            <p class="small mb-0">Purpose-built views for matching, scheduling, chat, and operations.</p>
           </div>
           <div class="d-flex gap-2">
             <a href="pages/dashboard/overview.html" class="btn-sl btn-sl-primary btn-sl-sm">User Demo</a>
@@ -194,21 +282,21 @@
                 <div class="col-4">
                   <div class="fw-semibold mb-2 d-flex align-items-center gap-1"><span class="sl-dot sl-dot-warning"></span>Pending</div>
                   <div class="p-2 bg-raised rounded-2 bento-kanban-chip" style="box-shadow:var(--shadow-sm);" data-bk="0">
-                    <div class="d-flex align-items-center gap-1 mb-1"><span class="sl-avatar sl-avatar-xs"><img src="assets/img/avatar-maya.jpg" alt="Maya"></span><strong style="font-size:11px;">Maya</strong></div>
+                    <div class="d-flex align-items-center gap-1 mb-1"><span class="sl-avatar sl-avatar-xs"><img src="assets/img/avatar-meilin.jpg" alt="Divya"></span><strong style="font-size:11px;">Divya</strong></div>
                     <div class="text-muted-custom" style="font-size:10px;">Figma ↔ Flask</div>
                   </div>
                 </div>
                 <div class="col-4">
                   <div class="fw-semibold mb-2 d-flex align-items-center gap-1"><span class="sl-dot sl-dot-info"></span>Accepted</div>
                   <div class="p-2 bg-raised rounded-2 bento-kanban-chip" style="box-shadow:var(--shadow-sm);" data-bk="1">
-                    <div class="d-flex align-items-center gap-1 mb-1"><span class="sl-avatar sl-avatar-xs"><img src="assets/img/avatar-lucas.jpg" alt="Lucas"></span><strong style="font-size:11px;">Lucas</strong></div>
+                    <div class="d-flex align-items-center gap-1 mb-1"><span class="sl-avatar sl-avatar-xs"><img src="assets/img/avatar-graham.jpg" alt="Arjun"></span><strong style="font-size:11px;">Arjun</strong></div>
                     <div class="text-muted-custom" style="font-size:10px;">CSS ↔ SQL</div>
                   </div>
                 </div>
                 <div class="col-4">
                   <div class="fw-semibold mb-2 d-flex align-items-center gap-1"><span class="sl-dot sl-dot-success"></span>Active</div>
                   <div class="p-2 bg-raised rounded-2 bento-kanban-chip" style="box-shadow:var(--shadow-sm);" data-bk="2">
-                    <div class="d-flex align-items-center gap-1 mb-1"><span class="sl-avatar sl-avatar-xs"><img src="assets/img/avatar-sofia.jpg" alt="Sofia"></span><strong style="font-size:11px;">Sofia</strong></div>
+                    <div class="d-flex align-items-center gap-1 mb-1"><span class="sl-avatar sl-avatar-xs"><img src="assets/img/avatar-ines.jpg" alt="Sneha"></span><strong style="font-size:11px;">Sneha</strong></div>
                     <div class="text-muted-custom" style="font-size:10px;">UX ↔ Spanish</div>
                   </div>
                 </div>
@@ -227,12 +315,12 @@
             </div>
             <div class="sl-card-muted p-3">
               <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom border-subtle small">
-                <div class="d-flex align-items-center gap-2"><span class="sl-avatar sl-avatar-xs"><img src="assets/img/avatar-maya.jpg" alt="Maya"></span><strong>Maya Lin</strong><span class="sl-dot sl-dot-success sl-dot-pulse"></span></div>
-                <span class="sl-badge sl-badge-success">96% match</span>
+                <div class="d-flex align-items-center gap-2"><span class="sl-avatar sl-avatar-xs"><img src="assets/img/avatar-meilin.jpg" alt="Divya"></span><strong>Divya Natarajan</strong><span class="sl-dot sl-dot-success sl-dot-pulse"></span></div>
+                <span class="sl-badge sl-badge-success">91% match</span>
               </div>
               <div class="d-flex flex-column gap-2 small">
-                <div class="p-2 bg-raised rounded-2" style="box-shadow:var(--shadow-xs);">“Blueprint starter repo is ready — see you at 19:00.”</div>
-                <div class="d-inline-flex align-items-center gap-2 text-muted-custom" style="font-size:11px;">Maya is typing <span class="sl-typing-dots"><span></span><span></span><span></span></span></div>
+                <div class="p-2 bg-raised rounded-2" style="box-shadow:var(--shadow-xs);">“Blueprint starter repo is ready — see you at 20:00.”</div>
+                <div class="d-inline-flex align-items-center gap-2 text-muted-custom" style="font-size:11px;">Divya is typing <span class="sl-typing-dots"><span></span><span></span><span></span></span></div>
               </div>
             </div>
           </div>
@@ -241,7 +329,7 @@
             <div>
               <i class="bi bi-calendar3 fs-4 text-link-custom mb-2 d-block"></i>
               <h3 class="h6 fw-semibold mb-1">Month calendar</h3>
-              <p class="small mb-0">Full grid + mini date picker &amp; session drawer (USR-09).</p>
+              <p class="small mb-0">Full grid + mini date picker &amp; session drawer.</p>
             </div>
             <a href="pages/dashboard/sessions.html" class="sl-arrow-link mt-3">Open calendar <i class="bi bi-arrow-right"></i></a>
           </div>
@@ -249,7 +337,7 @@
             <div>
               <i class="bi bi-journal-check fs-4 text-success-custom mb-2 d-block"></i>
               <h3 class="h6 fw-semibold mb-1">LMS course outline</h3>
-              <p class="small mb-0">Module checklists beside live completion progress (USR-04).</p>
+              <p class="small mb-0">Module checklists beside live completion progress.</p>
             </div>
             <a href="pages/dashboard/progress.html" class="sl-arrow-link mt-3">Open tracks <i class="bi bi-arrow-right"></i></a>
           </div>
@@ -257,7 +345,7 @@
             <div>
               <i class="bi bi-activity fs-4 text-danger-custom mb-2 d-block"></i>
               <h3 class="h6 fw-semibold mb-1">Ops-first admin console</h3>
-              <p class="small mb-0">Incidents, health tiles, folder rail, SVG APM, feature flags (ADM-01..11).</p>
+              <p class="small mb-0">Incidents, health tiles, folder rail, SVG APM, feature flags.</p>
             </div>
             <a href="pages/admin/overview.html" class="sl-arrow-link mt-3">Open admin <i class="bi bi-arrow-right"></i></a>
           </div>
@@ -286,6 +374,7 @@
   <script src="assets/js/core/app.js"></script>
   <script src="assets/js/core/components.js"></script>
   <script src="assets/js/core/skill-deck-3d.js"></script>
+  <script type="module" src="assets/js/core/motion-ui.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       SkillLoopComponents.renderPublicLayout('home');
@@ -295,7 +384,7 @@
       if (pEl) {
         pEl.innerHTML = SkillLoopData.partners.slice(0, 3).map((p) => `
           <div class="col-md-4">
-            <a href="pages/dashboard/partner-details.html" class="partner-portrait-card sl-card-link">
+            <a href="pages/dashboard/partner-details.html" class="partner-portrait-card sl-tilt-3d sl-card-link">
               <div class="partner-portrait-media">
                 <img src="${p.photo}" alt="${p.name}" loading="lazy">
                 <span class="partner-match-float">${p.matchScore}% match</span>
@@ -331,21 +420,20 @@
           </div>`).join('');
       }
 
-      // Initialize 3D-09 Interactive CSS3D Skill Deck (Sphere | Helix | Ring | Grid)
+      // Initialize Interactive 3D Skill Deck (3D View | Grid)
       const deck = SkillLoopDeck3D.init('deck3dWorld', { basePath: '.' });
       if (deck) {
         document.querySelectorAll('#deckModes [data-mode]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            document.querySelectorAll('#deckModes [data-mode]').forEach((b) => b.classList.remove('active'));
+            document.querySelectorAll('#deckModes [data-mode]').forEach((b) => {
+              b.classList.remove('active');
+              b.setAttribute('aria-selected', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
             deck.setMode(btn.dataset.mode);
           });
         });
-        const pBtn = document.getElementById('deckPauseBtn');
-        const syncIcon = (paused) => { pBtn.innerHTML = paused ? '<i class="bi bi-play-fill"></i>' : '<i class="bi bi-pause-fill"></i>'; };
-        syncIcon(deck.isPaused());
-        pBtn.addEventListener('click', () => syncIcon(deck.togglePause()));
-        document.getElementById('deckResetBtn').addEventListener('click', () => deck.reset());
       }
 
       // Living Mini-Kanban highlight cycle inside Bento 1
@@ -356,6 +444,65 @@
         cycle();
         setInterval(() => { if (!document.hidden) cycle(); }, 2100);
       }
+
+      // Interactive 3-Step Product Walkthrough (GSAP morph + auto-advance progress)
+      const stepBtns = Array.from(document.querySelectorAll('#walkSteps [data-walk]'));
+      const scenes = Array.from(document.querySelectorAll('#walkStage .walk-scene'));
+      const stageEl = document.getElementById('walkStage');
+      let walkIdx = 0;
+      let walkPaused = SkillLoopApp.prefersReduced();
+      let walkTimer = null;
+
+      function showWalkStep(next) {
+        walkIdx = next;
+        stepBtns.forEach((b, i) => {
+          const isActive = i === next;
+          b.classList.toggle('active', isActive);
+          b.classList.toggle('is-paused', walkPaused);
+          b.setAttribute('aria-selected', String(isActive));
+          // Restart progress bar animation cleanly
+          const prog = b.querySelector('.walk-step-progress');
+          if (prog && isActive) {
+            prog.style.animation = 'none';
+            void prog.offsetWidth;
+            prog.style.animation = '';
+          }
+        });
+        scenes.forEach((s, i) => s.classList.toggle('active', i === next));
+        if (typeof gsap !== 'undefined' && !SkillLoopApp.prefersReduced()) {
+          gsap.fromTo(scenes[next].querySelector('.walk-ui-card'),
+            { y: 20, opacity: 0, rotateX: 8, scale: 0.97 },
+            { y: 0, opacity: 1, rotateX: 0, scale: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' }
+          );
+        }
+      }
+
+      const startWalkLoop = () => {
+        if (walkTimer) clearInterval(walkTimer);
+        if (SkillLoopApp.prefersReduced()) return;
+        walkTimer = setInterval(() => {
+          if (!walkPaused && !document.hidden) showWalkStep((walkIdx + 1) % scenes.length);
+        }, 5200);
+      };
+
+      stepBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          showWalkStep(Number(b.dataset.walk));
+          startWalkLoop();
+        });
+      });
+
+      if (stageEl) {
+        stageEl.addEventListener('pointerenter', () => {
+          walkPaused = true;
+          stepBtns.forEach(b => b.classList.add('is-paused'));
+        });
+        stageEl.addEventListener('pointerleave', () => {
+          walkPaused = SkillLoopApp.prefersReduced();
+          stepBtns.forEach(b => b.classList.toggle('is-paused', walkPaused));
+        });
+      }
+      startWalkLoop();
     });
   </script>
 </body>
