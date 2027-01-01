@@ -16,7 +16,7 @@
   <div id="pub-navbar-mount"></div>
 
   <main id="main-content">
-    <!-- USR-06 Frappe Helpdesk: Search-led Portal Header -->
+    <!-- Search-led Portal Header -->
     <section class="portal-search-hero">
       <div class="container-custom">
         <span class="pub-eyebrow">explore / directory</span>
@@ -137,27 +137,28 @@
               </div>
             </div>`).join('')}</div></div>`;
         } else {
-          mount.innerHTML = `<div class="row g-3 sl-view-enter">${list.map((p, i) => `
+          mount.innerHTML = `<div class="row g-4 sl-view-enter">${list.map((p, i) => `
             <div class="col-md-6 col-lg-4 sl-stagger-item" style="--i:${i};">
-              <div class="sl-card sl-spotlight sl-card-lift p-4 h-100 d-flex flex-column justify-content-between">
+              <div class="sl-card sl-card-lift p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                    <div class="d-flex align-items-center gap-2 min-w-0">
+                    <div class="d-flex align-items-center gap-3 min-w-0">
                       ${SkillLoopApp.avatarHtml(p, '', '../..')}
                       <div class="min-w-0">
-                        <div class="fw-semibold small text-truncate">${p.name}</div>
+                        <div class="fw-semibold text-truncate">${p.name}</div>
                         <div class="text-muted-custom text-truncate" style="font-size:12px;">${p.title}</div>
                       </div>
                     </div>
                     <span class="sl-badge sl-badge-success tabular-nums">${p.matchScore}%</span>
                   </div>
-                  <p class="small mb-3">${p.bio}</p>
-                  <div class="d-flex flex-wrap gap-1 mb-2">${p.teaches.map(t => `<span class="sl-tag-chip">${t}</span>`).join('')}</div>
-                  <div class="text-muted-custom mb-3" style="font-size:12px;"><i class="bi bi-arrow-left-right me-1"></i>Wants: ${p.wants[0]}</div>
+                  <div class="d-flex flex-column gap-2 small mb-4">
+                    <div><span class="text-muted-custom">Teaches</span><br><strong style="color:var(--text);">${p.teaches[0]}</strong></div>
+                    <div><span class="text-muted-custom">Wants</span><br><span style="color:var(--text);">${p.wants[0]}</span></div>
+                  </div>
                 </div>
                 <div class="d-flex align-items-center justify-content-between pt-3 border-top border-muted-custom">
-                  <span class="small text-muted-custom tabular-nums"><i class="bi bi-star-fill text-warning-custom"></i> ${p.rating} (${p.reviews})</span>
-                  <a href="../dashboard/partner-details.html" class="btn-sl btn-sl-outline btn-sl-sm">Inspect</a>
+                  <span class="small text-muted-custom tabular-nums"><i class="bi bi-star-fill text-warning-custom me-1"></i>${p.rating}</span>
+                  <a href="../dashboard/partner-details.html" class="btn-sl btn-sl-outline btn-sl-sm">View profile</a>
                 </div>
               </div>
             </div>`).join('')}</div>`;
