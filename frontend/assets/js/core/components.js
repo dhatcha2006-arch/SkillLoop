@@ -12,12 +12,12 @@ window.SkillLoopComponents = {
   themeButtonHtml() {
     const isDark = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
     return `
-      <button type="button" class="btn-sl btn-sl-ghost btn-sl-icon" data-theme-toggle
-              onclick="SkillLoopApp.toggleTheme()"
-              aria-label="${isDark ? 'Switch to light theme' : 'Switch to dark theme'}"
-              title="${isDark ? 'Light theme' : 'Dark theme'}">
-        <i class="bi ${isDark ? 'bi-sun' : 'bi-moon'}"></i>
-      </button>`;
+      <label class="sl-theme-switch" title="${isDark ? 'Switch to light mode' : 'Switch to dark mode'}">
+        <input type="checkbox" data-theme-toggle ${isDark ? 'checked' : ''} aria-label="Toggle dark mode" onchange="SkillLoopApp.toggleTheme()">
+        <span class="sl-theme-thumb" aria-hidden="true"></span>
+        <i class="bi bi-sun" aria-hidden="true"></i>
+        <i class="bi bi-moon" aria-hidden="true"></i>
+      </label>`;
   },
 
   injectSkipLink() {
@@ -160,7 +160,7 @@ window.SkillLoopComponents = {
                 <p class="small text-muted-custom mb-3" style="max-width:34ch;">
                   Structured peer-to-peer skill exchange. Teach what you know, learn what you want next—no fees, just balanced reciprocity.
                 </p>
-                <span class="sl-tag-chip"><i class="bi bi-palette"></i> COL-03 Polaris Tokens</span>
+                <span class="sl-tag-chip"><i class="bi bi-palette"></i> SkillLoop Community</span>
               </div>
               <div class="col-6 col-lg-2">
                 <div class="pub-footer-title">Platform</div>
@@ -182,14 +182,14 @@ window.SkillLoopComponents = {
               <div class="col-lg-4">
                 <div class="pub-footer-title">Weekly match digest</div>
                 <p class="small text-muted-custom mb-2">One concise summary of new skill pairs and study circles.</p>
-                <form class="d-flex gap-2" data-sl-validate data-success-msg="Subscribed to the weekly digest (Demo Mode).">
+                <form class="d-flex gap-2" data-sl-validate data-success-msg="Subscribed to the weekly digest.">
                   <input type="email" class="sl-input" placeholder="you@example.com" required aria-label="Email address for digest">
                   <button type="submit" class="btn-sl btn-sl-primary">Subscribe</button>
                 </form>
               </div>
             </div>
             <div class="border-top border-muted-custom pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted-custom">
-              <span>&copy; 2026 SkillLoop Community. Frontend demo built with static data.</span>
+              <span>&copy; 2026 SkillLoop Community. Peer-to-peer skill exchange community.</span>
               <span class="font-mono" style="font-size:11px;">HTML5 &middot; CSS3 &middot; Bootstrap 5 &middot; Vanilla JS</span>
             </div>
           </div>
@@ -299,23 +299,23 @@ window.SkillLoopComponents = {
                 </div>
                 <div class="sl-divider-y">
                   <a href="${base}/pages/dashboard/requests.html" class="dropdown-item py-2 text-wrap">
-                    <div class="d-flex gap-2 align-items-start"><span class="feed-unread-dot"></span><div><div class="fw-semibold" style="font-size:12px;">Maya Lin sent a request</div><div class="text-muted-custom" style="font-size:11px;">Figma ↔ Python &middot; 2h ago</div></div></div>
+                    <div class="d-flex gap-2 align-items-start"><span class="feed-unread-dot"></span><div><div class="fw-semibold" style="font-size:12px;">Divya Natarajan sent a request</div><div class="text-muted-custom" style="font-size:11px;">Figma ↔ Python &middot; 2h ago</div></div></div>
                   </a>
                   <a href="${base}/pages/dashboard/sessions.html" class="dropdown-item py-2 text-wrap">
-                    <div class="d-flex gap-2 align-items-start"><span class="feed-unread-dot"></span><div><div class="fw-semibold" style="font-size:12px;">Session today at 19:00</div><div class="text-muted-custom" style="font-size:11px;">Flask Routing &amp; Blueprints</div></div></div>
+                    <div class="d-flex gap-2 align-items-start"><span class="feed-unread-dot"></span><div><div class="fw-semibold" style="font-size:12px;">Session today at 20:00</div><div class="text-muted-custom" style="font-size:11px;">Flask Routing &amp; Blueprints</div></div></div>
                   </a>
                 </div>
               </div>
             </div>
             <div class="dropdown">
               <button type="button" class="btn-sl btn-sl-ghost btn-sl-sm dropdown-toggle gap-2 px-2" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="sl-avatar sl-avatar-xs sl-avatar-tint-1"><img src="${base}/assets/img/avatar-aarav.jpg" alt="Aarav Mehta"></span>
-                <span class="d-none d-sm-inline fw-medium">Aarav</span>
+                <span class="sl-avatar sl-avatar-xs sl-avatar-tint-1"><img src="${base}/assets/img/avatar-karthik.jpg" alt="Karthik Subramanian"></span>
+                <span class="d-none d-sm-inline fw-medium">Karthik</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
                 <li class="px-3 py-2 border-bottom border-muted-custom">
-                  <div class="fw-semibold small">Aarav Mehta</div>
-                  <div class="text-muted-custom" style="font-size:11px;">@aarav.m &middot; Demo User</div>
+                  <div class="fw-semibold small">Karthik Subramanian</div>
+                  <div class="text-muted-custom" style="font-size:11px;">@karthik.sub &middot; Demo User</div>
                 </li>
                 <li><a class="dropdown-item mt-1" href="${base}/pages/dashboard/profile.html"><i class="bi bi-person me-2"></i>My Profile</a></li>
                 <li><a class="dropdown-item" href="${base}/pages/dashboard/my-skills.html"><i class="bi bi-lightning me-2"></i>My Skills</a></li>
@@ -401,7 +401,7 @@ window.SkillLoopComponents = {
               <span class="crumb-sep d-none d-sm-inline">/</span>
               <span class="crumb-current">${pageTitle}</span>
             </div>
-            <span class="admin-env-pill d-none d-md-inline-flex"><i class="bi bi-database"></i> demo-data</span>
+            <span class="admin-env-pill d-none d-md-inline-flex"><i class="bi bi-circle-fill" style="font-size:6px;"></i> staging</span>
           </div>
           <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn-sl btn-sl-outline btn-sl-sm d-none d-md-inline-flex gap-2" data-bs-toggle="modal" data-bs-target="#slQuickJumpModal">
@@ -434,7 +434,7 @@ window.SkillLoopComponents = {
             icon.style.transform = '';
           }, 420);
           window.dispatchEvent(new CustomEvent('sl-admin-refresh'));
-          window.SkillLoopApp.showToast('Operational snapshot refreshed (Demo).', 'info');
+          window.SkillLoopApp.showToast('Operational snapshot refreshed.', 'info');
         });
       }
       const rangeSel = document.getElementById('adminTimeRange');
