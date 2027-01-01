@@ -6,7 +6,10 @@
    ========================================================================== */
 
 .deck3d-shell {
-  background: var(--surface-ink);
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.07), transparent 62%),
+    var(--surface-ink);
   border: 1px solid var(--surface-ink-border);
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -14,36 +17,36 @@
 }
 
 .deck3d-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--surface-ink-border);
-  background: var(--surface-ink-raised);
+  justify-content: flex-end;
+  padding: 6px 20px 0;
+  border-bottom: none;
+  background: transparent;
 }
 
 .deck3d-modes {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px;
-  background: var(--surface-ink);
-  border: 1px solid var(--surface-ink-border);
-  border-radius: var(--radius-md);
+  gap: 20px;
 }
 
 .deck3d-mode-btn {
-  padding: 4px 11px;
+  padding: 10px 2px 8px;
   font-size: 12px;
   font-weight: 500;
   color: var(--text-on-ink-muted);
   background: transparent;
   border: none;
-  border-radius: 5px;
+  border-bottom: 2px solid transparent;
   cursor: pointer;
-  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+  letter-spacing: 0.01em;
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
 
 .deck3d-mode-btn:hover {
@@ -51,14 +54,15 @@
 }
 
 .deck3d-mode-btn.active {
-  background: var(--text-on-ink);
-  color: var(--surface-ink);
+  color: var(--text-on-ink);
   font-weight: 600;
+  border-bottom-color: var(--text-on-ink);
 }
 
 .deck3d-stage {
   position: relative;
-  height: 390px;
+  height: 410px;
+  padding-top: 28px;
   perspective: 1100px;
   overflow: hidden;
   cursor: grab;
@@ -67,9 +71,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.07), transparent 62%),
-    var(--surface-ink);
+  background: transparent;
 }
 
 .deck3d-stage:active {
@@ -308,7 +310,157 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* CSS 3D Perspective Tilt Card + Dynamic Specular Glare */
+.sl-tilt-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 220ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+
+.sl-tilt-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+  z-index: 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sl-tilt-3d:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Purposeful 3-Step Product Walkthrough Stage (How It Works band) */
+.walk-step-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-ink-raised);
+  border: 1px solid var(--surface-ink-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  color: var(--text-on-ink);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.walk-step-btn:hover {
+  border-color: var(--text-on-ink-muted);
+}
+
+.walk-step-btn.active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--text-on-ink);
+}
+
+.walk-step-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--text-on-ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.walk-step-btn.active .walk-step-progress {
+  animation: walkFill 5.2s linear forwards;
+}
+
+.walk-step-btn.active.is-paused .walk-step-progress {
+  animation-play-state: paused;
+}
+
+@keyframes walkFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.walk-stage {
+  position: relative;
+  min-height: 360px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--surface-ink-border);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(95, 209, 188, 0.10), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(110, 168, 254, 0.10), transparent 55%),
+    var(--surface-ink-raised);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  overflow: hidden;
+}
+
+@media (max-width: 575px) {
+  .walk-stage {
+    min-height: 310px;
+    padding: 18px;
+  }
+}
+
+.walk-scene {
+  width: 100%;
+  max-width: 440px;
+  display: none;
+  transform-style: preserve-3d;
+}
+
+.walk-scene.active {
+  display: block;
+}
+
+.walk-ui-card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.36);
+}
+
+.walk-ui-card p,
+.walk-ui-card .walk-muted {
+  color: var(--text-muted);
+}
+
+.walk-swap-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.walk-swap-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+  position: relative;
+}
+
+.walk-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 13px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .deck3d-card { transition: none !important; }
   .sl-marquee-track { animation: none !important; }
+  .sl-tilt-3d::after { display: none; }
+  .walk-step-btn.active .walk-step-progress { animation: none !important; transform: scaleX(1); }
 }

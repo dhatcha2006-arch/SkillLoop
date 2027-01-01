@@ -1,5 +1,5 @@
 /**
- * 3D-09 Interactive CSS3D Skill Deck (Sphere | Helix | Ring | Grid)
+ * Interactive 3D Skill Deck (Sphere | Helix | Ring | Grid)
  * Faithful adaptation of css3d_periodictable (Handbook p. 22)
  * - 16 real, clickable HTML skill cards arranged in true 3D space
  * - Smoothly morphs between Sphere, Helix, Ring, and Grid layouts

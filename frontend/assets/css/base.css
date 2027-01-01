@@ -1,3 +1,5 @@
+@import url("uiverse-dark-bg.css?v=2");
+
 /* ==========================================================================
    SkillLoop Base Styles, Typography, Accessibility & Motion
    Uses semantic COL-01 tokens only. Zero raw HEX values.
@@ -27,9 +29,10 @@ body {
   transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
 }
 
-/* Dense workspace tool typography (14px allowed in dashboards) */
+/* Comfortable workspace typography */
 body.app-dense {
-  font-size: var(--text-sm);
+  font-size: 0.90625rem;
+  line-height: 1.55;
 }
 
 h1, h2, h3, h4, h5, h6 {

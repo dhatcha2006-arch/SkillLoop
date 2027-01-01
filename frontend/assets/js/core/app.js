@@ -58,12 +58,11 @@ window.SkillLoopApp = {
     const next = this.getTheme() === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('sl-theme', next);
-    document.querySelectorAll('[data-theme-toggle] i').forEach((icon) => {
-      icon.className = next === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+    document.querySelectorAll('input[data-theme-toggle]').forEach((inp) => {
+      inp.checked = next === 'dark';
     });
-    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      btn.setAttribute('title', next === 'dark' ? 'Light theme' : 'Dark theme');
+    document.querySelectorAll('.sl-theme-switch').forEach((lbl) => {
+      lbl.setAttribute('title', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
     window.dispatchEvent(new CustomEvent('sl-theme-change', { detail: { theme: next } }));
     return next;
@@ -382,7 +381,7 @@ window.SkillLoopApp = {
             submitBtn.removeAttribute('aria-busy');
             submitBtn.innerHTML = `<i class="bi bi-check2"></i> Done`;
           }
-          const msg = form.getAttribute('data-success-msg') || 'Saved successfully (Demo Mode).';
+          const msg = form.getAttribute('data-success-msg') || 'Saved successfully.';
           this.showToast(msg, 'success');
           const redirect = form.getAttribute('data-redirect');
           if (redirect) {
